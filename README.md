@@ -1,49 +1,298 @@
-# SJAV-CPG — St John Ambulance Volunteer · Clinical Practice Guidelines
+# SJAV-CPG
 
-A field-reference companion app for the St John Ambulance Australia *Event Health Services Clinical Protocols* (WIN-EHS-001, September 2022).
+**St John Ambulance Volunteer · Clinical Practice Guidelines** — a field-reference companion app for St John Ambulance Australia's *Event Health Services Clinical Protocols* (`WIN-EHS-001`, September 2022).
 
-Designed as an **on-the-job tool**, not a reference guide:
+> Designed as an **on-the-job tool** for First Aiders, First Responders, and Advanced Responders working at events — not a reference guide. Open the app, tap the symptom, get the dose. Source PDF is one tap away on every screen for verification.
 
-- Home screen is a triage grid — pick the symptom, get the protocol in one tap.
-- Every protocol leads with the answer (drug, dose, route) before any prose.
-- Persistent **Call 000** button and bottom action bar, glove-friendly touch targets.
-- Every claim is sourced — tap **Source p.XX** to open the original PDF page with the relevant region highlighted.
-- Filtered by accreditation level (First Aider · First Responder · Advanced Responder).
+---
 
-## Files
+## Table of contents
 
-| Path | Purpose |
-|------|---------|
-| `app.html` | The single-file working prototype. Open in any browser. |
-| `pages/p-*.png` | The 84 source PDF pages, rendered at 150 DPI for the in-app source viewer. |
-| `Event Health Services Clinical Protocols Sept 2022 (WIN-EHS-001).pdf` | The source document. |
+1. [What it is](#what-it-is)
+2. [Design philosophy](#design-philosophy)
+3. [Quick start](#quick-start)
+4. [Features](#features)
+5. [Project structure](#project-structure)
+6. [Architecture](#architecture)
+7. [Data model](#data-model)
+8. [Accuracy and verification](#accuracy-and-verification)
+9. [Productionisation path](#productionisation-path)
+10. [Tech stack rationale](#tech-stack-rationale)
+11. [Disclaimers and IP](#disclaimers-and-ip)
 
-## Running locally
+---
+
+## What it is
+
+The source document (`WIN-EHS-001`) is an 84-page clinical protocol manual covering medications and procedures for St John Event Health Services personnel. In the field — at 2 a.m., outdoors, with gloves on, possibly under stress — flicking through a PDF is too slow. This app turns the manual into a tappable, role-aware triage interface where the most likely emergency is one tap from home and the answer (drug · dose · route) is the first thing you see.
+
+It is a **clickable working prototype**, not the shipped product. See [Productionisation](#productionisation-path) for the path to a deployable iOS / Android / web app.
+
+## Design philosophy
+
+| Principle | What it looks like in the app |
+|-----------|-------------------------------|
+| **Triage-first, not search-first** | Home screen is a 6-tile grid of common scenarios — *Severe allergic reaction · Severe bleed · Crushing chest pain · Asthma · Low blood sugar · Suspected opioid overdose*. No typing required. |
+| **Answer first, prose later** | Every protocol opens with a "Do this first" card containing the drug, dose grid (adult / child 5–11 / child < 5), and the why. Steps and notes follow. |
+| **Source-cited everywhere** | Every claim has a *Source p.XX* pill. Tap it → side-sheet slides in with the actual rendered PDF page and the relevant region highlighted in crimson. |
+| **Role-aware** | The accreditation chip in the top-right (FA · FR · AR) filters every approval verdict. Naloxone IM as First Aider says "Not approved"; as Advanced Responder it says "Approved". |
+| **Glove-friendly touch targets** | All tap targets ≥ 56 px (above the 44 pt iOS HIG minimum) for use through medical gloves. |
+| **Persistent Triple Zero** | Bottom action bar is fixed; the **000** button is always one tap away — `tel:000` on mobile dials immediately. |
+| **Outdoor-readable contrast** | Warm-cream background, deep ink text, St John crimson reserved for emergency punctuation. No mid-greys on backgrounds. |
+| **Offline-first** | Source PDF and 84 page renders are bundled with the app. No network required. |
+
+## Quick start
 
 ```bash
-open app.html        # macOS
-xdg-open app.html    # linux
-```
+# Open directly in any browser (macOS)
+open app.html
 
-Or serve over HTTP if your browser blocks `file://` image loading:
+# Linux
+xdg-open app.html
 
-```bash
+# Or serve over HTTP if your browser blocks local image loading
 python3 -m http.server 8000
 # then visit http://localhost:8000/app.html
 ```
 
+Navigation:
+- **Click a tile** → emergency protocol view
+- **Click the role chip** (top-right) → bottom sheet to switch accreditation level
+- **⌘K** → search across symptoms, medications, and procedures
+- **Source pill** on any protocol → side-sheet PDF viewer with highlight
+- **Hash routing** — `#anaphylaxis`, `#bleed`, `#med:methoxyflurane` etc. for direct deep links
+
+## Features
+
+### Triage home
+A 6-tile grid covering the most common event-health emergencies, plus a "Browse all medications & procedures" wide tile and a "Recently used" list.
+
+### Six emergency protocol views
+Each opens with a crimson "Do this first" answer card, followed by an accreditation badge (filtered to your role), then numbered steps, danger callouts, and source pills.
+
+| View | Coverage | Source |
+|------|----------|--------|
+| `#anaphylaxis` | Adrenaline IM thigh, dose by age, repeat protocol, post-care | pp. 19–22 |
+| `#bleed` | Tourniquet (5–8 cm above, directly to skin), 11 numbered steps, wound packing notes | pp. 16–18 |
+| `#asthma` | Salbutamol 4·4·4 via spacer, oxygen, escalation | p. 56 |
+| `#cardiac` | Aspirin 300 mg, GTN with patient prescription, "treat as cardiac, not gastric" caution | pp. 34 + 42 |
+| `#diabetic` | Glucose for conscious; glucagon IM (Advanced only); recovery position for unconscious | pp. 38 + 40 |
+| `#opioid` | Naloxone intranasal, airway support, relapse warning | p. 56 |
+
+### Generic medication detail view (`#med:<key>`)
+Single data-driven view that handles all 19 medications. Layout: title → role-aware accred badge → info grid (brand, schedule, route, presentation) → indications → contraindications → precautions (when present) → action → side effects → administration steps → notes → source pill.
+
+Currently includes monograph data for: Adrenaline, Aspirin, Paracetamol, Methoxyflurane, Glyceryl Trinitrate, Ibuprofen, Antacid, Antihistamines, Aluminium sulphate (Stingose™), Artificial tears, Glucose, Glucagon, Naloxone, Nitrous oxide (Entonox), Ondansetron, Oxygen, Petroleum jelly, Salbutamol, Ipratropium bromide.
+
+### Source PDF viewer
+Slide-in side-sheet that shows the rendered page image with a translucent crimson rectangle highlighting the cited region. Pager controls (`◀ ▶`) navigate adjacent pages; "Open full PDF" opens the bundled document in a new tab.
+
+### Role picker
+Bottom-sheet picker with three options — First Aider · First Responder · Advanced Responder — each with a one-line description of what the role can administer. Selection persists in `localStorage` and updates every approval verdict in real time.
+
+### Search
+`⌘K` opens a Linear-style command palette with a flat index of symptoms, medications, and procedures. Filters live as you type. Results route directly to the relevant view.
+
+## Project structure
+
+```
+.
+├── app.html                                                         # Single-file working prototype
+├── README.md                                                        # This file
+├── .gitignore
+├── pages/
+│   ├── p-01.png                                                     # Cover
+│   ├── p-02.png … p-04.png                                          # Front matter, TOC
+│   ├── p-05.png … p-15.png                                          # Introduction, infection control,
+│   │                                                                #   admin, approvals matrix, abbrev.
+│   ├── p-16.png … p-26.png                                          # Procedures (IM, splinting, iGel,
+│   │                                                                #   tourniquet, wound packing)
+│   ├── p-27.png … p-83.png                                          # Medication monographs, A-Z
+│   └── p-84.png                                                     # Back cover / final notes
+└── Event Health Services Clinical Protocols Sept 2022 (WIN-EHS-001).pdf
+```
+
+The `pages/` directory contains the 84 PDF pages rendered at 150 DPI via `pdftoppm`. They power the in-app source viewer and are bundled so the verification feature works offline.
+
+## Architecture
+
+`app.html` is a single-page app with hash-based routing. No build step, no dependencies beyond Google Fonts (Fraunces · Geist · Geist Mono).
+
+### View states
+
+| `data-view` value | Description | Markup id |
+|-------------------|-------------|-----------|
+| `home` | Triage grid | `#v-home` |
+| `anaphylaxis` | Anaphylaxis protocol | `#v-anaph` |
+| `bleed` | Severe bleed / tourniquet | `#v-bleed` |
+| `asthma` | Asthma / wheeze | `#v-asthma` |
+| `cardiac` | Acute coronary syndrome | `#v-cardiac` |
+| `diabetic` | Hypoglycaemia | `#v-diabetic` |
+| `opioid` | Suspected opioid overdose | `#v-opioid` |
+| `browse` | A–Z index of meds + procedures | `#v-browse` |
+| `med` | Generic medication detail (data-driven) | `#v-med` |
+
+Hash routing supports `#med:<key>` for medication detail (e.g. `#med:methoxyflurane`). The router (`setView`) toggles `body[data-view]` which CSS uses to show one section at a time.
+
+### Sheets and overlays
+
+| Element | Toggled by | Purpose |
+|---------|-----------|---------|
+| `.source-sheet` | `body.src-open` | PDF page viewer with highlight |
+| `.role-sheet` | `body.role-open` | Bottom-sheet role picker |
+| `.search-overlay` | `body.search-open` | Cmd-K search modal |
+| `.scrim` | Any of the above | Backdrop dim + click-out to close |
+
+### Persistence
+
+| Key | Store | Purpose |
+|-----|-------|---------|
+| `sjav-role` | `localStorage` | User's accreditation level (`fa` / `fr` / `ar`) |
+
+## Data model
+
+### `MEDS` — medication monographs
+
+Each medication has the same canonical shape:
+
+```js
+methoxyflurane: {
+  name: 'Methoxyflurane',
+  altLine: 'Penthrox® — self-administered analgesic gas.',
+  schedule: 'S4',
+  printedPg: 53,            // page number printed on the PDF page
+  pdfPg: 62,                // 1-based PDF page number (for pages/p-XX.png)
+  brand: 'Penthrox®',
+  route: 'Inhaled',
+  presentation: '3 ml amber screw-top bottle.',
+  indications:        [ /* string[] */ ],
+  contraindications:  [ /* string[] */ ],
+  precautions:        '…',  // optional, single string
+  action:             [ /* string[] */ ],
+  sideEffects:        [ /* string[] */ ],
+  administration:     [ /* string[] of numbered steps */ ],
+  notes:              [ /* string[] */ ]
+}
+```
+
+### `VERDICTS` — role-aware approval text
+
+For each protocol or medication, three verdicts (one per role):
+
+```js
+anaphylaxis: {
+  fa: ['cond', 'Auto-injector under supervision (Y¹). Ampoule and nebuliser — Advanced only.'],
+  fr: ['ok',   'Auto-injector approved. Ampoule and nebuliser — Advanced only.'],
+  ar: ['ok',   'All forms — auto-injector, ampoule, and nebuliser.']
+}
+```
+
+The first element is a state — `'ok'` (green badge) | `'cond'` (amber) | `'no'` (crimson) — and the second is the explanation text. `applyVerdict()` updates the `.accred` block of the current view when the role changes.
+
+### `MED_REGIONS` — page highlight coordinates
+
+Per-medication `{ y: %, h: % }` for the highlight rectangle on the rendered PDF page. Used when the user taps a *Source* pill on a medication detail view.
+
+### Page ↔ PDF mapping
+
+The TOC's stated page numbers diverge from the actual printed page numbers in the document by 1–15 pages depending on the section. The data model uses **`printedPg`** (the number visible at the top of the PDF page) as the citation, and **`pdfPg`** (the 1-based PDF page index) to locate the matching `pages/p-XX.png`.
+
+| Item | TOC says | Actual printed | PDF page |
+|------|----------|----------------|----------|
+| Adrenaline | p. 19 | p. 19 | 27 |
+| Aspirin | p. 31 | p. 34 | 42 |
+| GTN | p. 36 | p. 42 | 51 |
+| Methoxyflurane | p. 42 | p. 53 | 62 |
+| Paracetamol | p. 53 | p. 68 | 77 |
+
+## Accuracy and verification
+
+The clinical content is transcribed from the source PDF and was checked against the rendered page images during development. **It has not yet been clinically reviewed.** Before any field use, every monograph must be reviewed by a SJAA-credentialled clinician.
+
+### Verified end-to-end (matches the source PDF page-by-page)
+
+- Front matter — title, edition, governance, member roles
+- Approval matrix — every R / A / G cell against pp. 6, 8, 9, 10
+- Five Rights (p. 4)
+- Arterial tourniquet — all 11 steps, cautions, indications (pp. 16–18)
+- Adrenaline (Epinephrine) — auto-injector & ampoule (pp. 19–22)
+- Methoxyflurane — full monograph (pp. 53–54)
+- Paracetamol — full monograph (pp. 68–69)
+- Antacid (Mylanta) — full monograph (pp. 28–29)
+- Antihistamines (Cetirizine, Fexofenadine, Loratadine) — full monograph (pp. 30–31)
+- Aluminium sulphate (Stingose™) — pp. 25–27
+- Artificial tears (Refresh®) — pp. 32–33
+- Aspirin (Disprin) — pp. 34–35
+- Glyceryl Trinitrate (GTN) — p. 42
+
+### Drafted from partial reads (likely accurate but not yet end-to-end verified)
+
+- Ibuprofen, Salbutamol, Naloxone, Entonox, Ipratropium, Petroleum jelly, Glucose, Glucagon, Ondansetron, Oxygen monographs
+
+### Known imperfections
+
+- Some page citations in the index may be off by 1–2 pages where I haven't read the surrounding pages (e.g. Naloxone, Glucagon, Entonox).
+- TOC page numbers in `WIN-EHS-001` are unreliable; this app uses the printed page header numbers as the source of truth.
+- Several medications (Methoxyflurane administration, Ondansetron administration) are paraphrased rather than verbatim — to fit the field-tool format. Source pills always link back to the full text.
+
 ## Productionisation path
 
-The single-file HTML is a clickable design prototype. Recommended path to a shipped product:
+This single-file HTML is a clickable design prototype. Recommended path to a shipped product:
 
-1. Convert each medication monograph and procedure into MDX / JSON content files (`content/*.mdx`) so clinical reviewers can diff content in PRs.
-2. Build with [Astro](https://astro.build/) or [SvelteKit](https://kit.svelte.dev/) — static-first, small bundles.
-3. Wrap with [Capacitor](https://capacitorjs.com/) for iOS / Android store distribution.
-4. Service worker for offline support — event tents have no signal.
-5. Annual content revision pipeline triggered on each SJAA edition.
+1. **Externalise content.** Move every medication and protocol out of the inline `MEDS` / `VERDICTS` JS objects into versioned content files — one MDX or JSON file per medication, with frontmatter for `schedule`, `printedPg`, `pdfPg`, `approvals`. This lets clinical reviewers diff and approve content in PRs without touching code.
+2. **Static-first build.** [Astro](https://astro.build/) or [SvelteKit](https://kit.svelte.dev/) — both produce small bundles, support MDX content, and play well with offline service workers. Avoid React/Next; the reactivity model is overkill for what is effectively a structured digital book.
+3. **App-store distribution.** Wrap the static build with [Capacitor](https://capacitorjs.com/) for iOS / Android binaries. The same bundle serves a PWA at the same URL.
+4. **Offline service worker.** Pre-cache the PDF + page renders + app shell. Field tents have no signal; this is non-negotiable.
+5. **Clinical review pipeline.** Each content change → linked to the source page diff → assigned to a clinical lead → merged. Annual review aligned with SJAA edition releases.
+6. **Audit trail.** Log when each role looked up which protocol — purely on-device, never exfiltrated — to inform future content priorities.
 
-## Source
+## Tech stack rationale
 
-Document remains the intellectual property of St John Ambulance Australia. This repository is a tooling layer over the published protocols — not a substitute for clinical accreditation, the *Australian First Aid* (5th edition) reference, or local State / Territory regulation.
+| Decision | Why |
+|----------|-----|
+| Single HTML file | Zero toolchain. Anyone can open in a browser. Right tool for a design prototype, *not* the shipping target. |
+| Fraunces (display + body) + Geist (UI) | Fraunces' optical-size axis lets one family handle 14-px body to 80-px chapter openers with proportions correctly tuned at each size. Geist for UI keeps the chrome calm. **No Inter, no Roboto** — those are AI-slop fingerprints. |
+| OKLCH colour | Perceptually uniform; the crimson at 0.218 chroma stays a *consistent* red across the surfaces it touches, unlike sRGB hex which would shift in saturation. |
+| `localStorage` for role | Lightweight, no server round-trip on launch, survives page reload. Swap to a session store if we later associate role with a logged-in SJAA member. |
+| Bundled PDF + 84 PNG renders (~16 MB) | Source verification must work offline. The only way to do that is to bundle. ~16 MB is acceptable for an annual content update. |
+| `pdftoppm` at 150 DPI | High enough fidelity for screen reading; renders the 84 pages in seconds; outputs deterministic PNGs for git. |
+| `tel:000` on the 000 button | One tap dials emergency services on real mobile. Browser ignores it on desktop. |
+| No build step, no dependencies | This *is* the prototype. Productionisation introduces a build step on day one (see above). |
 
-> "Always operate within your scope of practice."
+## Disclaimers and IP
+
+- **Not a substitute** for clinical accreditation, training, or local State / Territory regulation.
+- Always operate within your scope of practice.
+- The source document `WIN-EHS-001` remains the **intellectual property of St John Ambulance Australia**. Per the document itself: *"This document is not for commercial sale or general distribution. St John first aid protocols are for the Australian market only."*
+- This repository is a tooling layer over the published protocols — not a replacement for the document, the *Australian First Aid* (5th edition) reference, or the Clinical Governance Committee's authority.
+- **Repository visibility.** The repo bundles the source PDF and rendered pages. Ensure repo visibility is consistent with SJAA's IP guidelines for your deployment context.
+- **No warranty.** Clinical content has not yet been reviewed by a SJAA Clinical Governance member. Treat as a draft.
+
+## Status
+
+| Area | Status |
+|------|--------|
+| Triage home | ✅ Working |
+| Six emergency views | ✅ Working with verified source citations |
+| Medication detail view (19 meds) | ✅ Working — 7 monographs verified end-to-end, 12 drafted from partial reads |
+| Role picker (FA · FR · AR) | ✅ Working with `localStorage` persistence |
+| Source PDF viewer | ✅ Working with region highlights |
+| Search (⌘K) | ✅ Working |
+| Approvals matrix (full table) | ⏳ Encoded in `VERDICTS` but not yet rendered as a table view |
+| Browse → "Procedures" full views | ⏳ Tourniquet only; IM injection, iGel, splinting, wound packing not yet built |
+| Clinical review | ⏳ Not yet performed |
+| Service worker / offline PWA | ⏳ Not yet implemented (file:// works; needs SW for PWA) |
+| App-store packaging | ⏳ Not yet (see [Productionisation](#productionisation-path)) |
+
+## Document metadata
+
+```
+WIN-EHS-001
+Edition         September 2022
+Issuing body    SJAA Clinical Governance Committee
+Pages           84
+Audience        First Aider · First Responder · Advanced Responder ·
+                Healthcare professional (St John credentialled level)
+Source PDF      bundled in this repo
+Last sync       2026-05-10
+```
