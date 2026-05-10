@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fcfaf6" />
+<title>St John EHS — Field Protocols</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     TOKENS — designed for outdoors, gloves, and stress
+     ========================================================= */
+  :root {
+    --paper:        oklch(98.5% 0.006 76);
+    --paper-warm:   oklch(96% 0.01 76);
+    --paper-edge:   oklch(92% 0.014 70);
+    --rule:         oklch(86% 0.014 70);
+
+    --ink:          oklch(16% 0.014 35);
+    --ink-2:        oklch(32% 0.014 35);
+    --ink-3:        oklch(50% 0.012 50);
+    --ink-mute:     oklch(64% 0.010 60);
+
+    --crimson:      oklch(54% 0.218 19);
+    --crimson-deep: oklch(38% 0.16 19);
+    --crimson-tint: oklch(94% 0.045 22);
+    --crimson-edge: oklch(82% 0.12 22);
+
+    --emerald:      oklch(58% 0.16 148);
+    --emerald-tint: oklch(94% 0.04 145);
+    --amber:        oklch(75% 0.165 72);
+    --amber-tint:   oklch(95% 0.045 80);
+    --warn-bg:      oklch(96% 0.05 78);
+    --warn-edge:    oklch(70% 0.18 60);
+
+    --emergency:    oklch(50% 0.24 22);
+
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans:  "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --mono:  "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --r-tile: 18px;
+    --r-card: 14px;
+    --r-pill: 999px;
+
+    --tap: 56px;
+    --bar-top: 60px;
+    --bar-bot: 76px;
+
+    --shadow-tile: 0 1px 0 oklch(0% 0 0 / 0.03), 0 12px 30px -22px oklch(0% 0 0 / 0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-top) + 12px); }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern", "liga", "ss01";
+    letter-spacing: -0.005em;
+    overscroll-behavior-y: contain;
+  }
+  ::selection { background: var(--crimson); color: var(--paper); }
+  button { font: inherit; cursor: pointer; }
+
+  /* =========================================================
+     APP SHELL
+     ========================================================= */
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--paper);
+    position: relative;
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    padding-bottom: calc(var(--bar-bot) + 16px);
+  }
+
+  /* top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: var(--bar-top);
+    display: grid;
+    grid-template-columns: var(--tap) 1fr auto;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+    background: oklch(98.5% 0.006 76 / 0.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .ic-btn {
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+  }
+  .ic-btn:hover { background: var(--paper-warm); }
+  .ic-btn:active { background: var(--paper-edge); }
+  .ic-btn svg { width: 22px; height: 22px; }
+
+  .seal {
+    display: inline-grid;
+    grid-template-columns: 28px auto;
+    gap: 10px;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .seal .mark {
+    width: 28px; height: 28px;
+    background: var(--crimson);
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    color: white;
+  }
+  .seal .mark svg { width: 18px; height: 18px; }
+  .seal .name {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 36, "SOFT" 60;
+    font-weight: 460;
+    font-size: 16px;
+    letter-spacing: -0.005em;
+  }
+  .seal .name em { font-style: italic; color: var(--ink-2); font-weight: 380; }
+
+  .role {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px 0 6px;
+    border-radius: var(--r-pill);
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1;
+    margin-right: 6px;
+  }
+  .role .swatch {
+    width: 28px; height: 28px;
+    background: var(--emerald);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .role b { font-weight: 600; }
+
+  /* =========================================================
+     VIEWS
+     ========================================================= */
+  .view { display: none; }
+  body[data-view="home"] #v-home,
+  body[data-view="anaphylaxis"] #v-anaph,
+  body[data-view="bleed"] #v-bleed,
+  body[data-view="asthma"] #v-asthma,
+  body[data-view="cardiac"] #v-cardiac,
+  body[data-view="diabetic"] #v-diabetic,
+  body[data-view="opioid"] #v-opioid,
+  body[data-view="browse"] #v-browse {
+    display: block;
+  }
+
+  /* =========================================================
+     HOME — TRIAGE GRID
+     ========================================================= */
+  .home-hd {
+    padding: clamp(20px, 4vw, 28px) 22px 8px;
+  }
+  .home-hd .question {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 80, "SOFT" 50;
+    font-size: clamp(34px, 7vw, 48px);
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+    font-weight: 380;
+    color: var(--ink);
+    margin: 4px 0 4px;
+    text-wrap: balance;
+  }
+  .home-hd .question em { font-style: italic; color: var(--crimson-deep); }
+  .home-hd .sub {
+    font-family: var(--sans);
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  .home-hd .sub b {
+    color: var(--crimson-deep);
+    font-weight: 600;
+  }
+  .home-hd .kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+
+  .triage {
+    margin: 14px 14px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 600px) {
+    .triage { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 130px;
+    padding: 16px 16px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-tile);
+    text-decoration: none;
+    color: var(--ink);
+    overflow: hidden;
+    transition: transform 120ms cubic-bezier(0.2,0.7,0.2,1), border-color 120ms;
+    box-shadow: var(--shadow-tile);
+  }
+  .tile:active { transform: scale(0.985); }
+  .tile:hover { border-color: var(--crimson-edge); }
+
+  .tile.priority {
+    background:
+      radial-gradient(180% 120% at 100% 0%, oklch(96% 0.06 22), oklch(99% 0.012 70) 65%),
+      var(--paper);
+    border-color: var(--crimson-edge);
+  }
+  .tile.priority .symptom em { color: var(--crimson); }
+  .tile.priority::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-tile);
+    box-shadow: inset 0 0 0 1px var(--crimson-edge);
+    pointer-events: none;
+  }
+
+  .tile .symptom {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 60, "SOFT" 40;
+    font-size: clamp(22px, 4.4vw, 26px);
+    line-height: 1.02;
+    letter-spacing: -0.018em;
+    font-weight: 440;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .tile .symptom em { font-style: italic; color: var(--crimson-deep); }
+
+  .tile .answer {
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.35;
+    font-feature-settings: "tnum";
+  }
+  .tile .answer b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .tile .arrow {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink-3);
+  }
+  .tile.priority .arrow {
+    background: var(--crimson);
+    color: white;
+    border-color: var(--crimson);
+  }
+  .tile .arrow svg { width: 12px; height: 12px; }
+
+  .tile.wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    background: var(--paper-warm);
+    box-shadow: none;
+    border-style: dashed;
+  }
+  .tile.wide .symptom { font-size: 18px; font-family: var(--sans); font-weight: 600; letter-spacing: -0.005em; }
+  .tile.wide .answer { margin: 0; }
+  .tile.wide .arrow { position: static; }
+
+  .recent {
+    margin: 8px 22px 24px;
+  }
+  .recent h6 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+  .recent ol { list-style: none; margin: 0; padding: 0; }
+  .recent li {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .recent li:last-child { border-bottom: 0; }
+  .recent .pg {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+  .recent .name {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 18, "SOFT" 60;
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 460;
+  }
+  .recent .name em { font-style: italic; color: var(--ink-3); }
+  .recent .when {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+
+  /* =========================================================
+     PROTOCOL VIEW
+     ========================================================= */
+  .ph { padding: 16px 22px 6px; }
+  .ph .kicker {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--crimson-deep);
+    font-weight: 600;
+  }
+  .ph .kicker .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--crimson);
+  }
+  .ph h1 {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-size: clamp(34px, 7vw, 46px);
+    line-height: 0.98;
+    letter-spacing: -0.024em;
+    font-weight: 380;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .ph h1 em { font-style: italic; color: var(--crimson-deep); }
+  .ph .alt {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+
+  /* answer card */
+  .answer-card {
+    margin: 14px 14px 18px;
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, oklch(95% 0.06 22) 0%, oklch(98% 0.02 60) 100%);
+    border: 1px solid var(--crimson-edge);
+    padding: 16px 18px 18px;
+    position: relative;
+  }
+  .answer-card::before {
+    content: "Do this first";
+    position: absolute;
+    top: 12px; right: 14px;
+    font-family: var(--sans);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--crimson-deep);
+    font-weight: 700;
+  }
+  .answer-card .when {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--crimson-deep);
+    margin-bottom: 4px;
+  }
+  .answer-card .what {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 96, "SOFT" 30;
+    font-size: clamp(28px, 6.4vw, 36px);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    font-weight: 440;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .answer-card .what strong {
+    font-weight: 540;
+    color: var(--crimson-deep);
+  }
+  .answer-card .why {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+
+  .doses {
+    margin-top: 14px;
+    border-top: 1px solid oklch(80% 0.10 22);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .doses .d {
+    background: oklch(99% 0.012 60);
+    border-radius: 10px;
+    padding: 10px 12px 12px;
+    border: 1px solid oklch(86% 0.06 22);
+  }
+  .doses .d .age {
+    font-family: var(--sans);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--crimson-deep);
+    font-weight: 600;
+  }
+  .doses .d .num {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 96, "SOFT" 30;
+    font-size: 26px;
+    line-height: 1;
+    margin-top: 6px;
+    letter-spacing: -0.025em;
+    font-weight: 460;
+    font-feature-settings: "tnum","lnum";
+    color: var(--ink);
+  }
+  .doses .d .num small {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-left: 2px;
+    font-weight: 400;
+  }
+
+  /* steps */
+  .steps {
+    list-style: none;
+    margin: 4px 14px 18px;
+    padding: 0;
+    counter-reset: st;
+  }
+  .steps li {
+    counter-increment: st;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    padding: 14px 16px 14px 56px;
+    position: relative;
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 22, "SOFT" 60;
+    font-size: 16.5px;
+    line-height: 1.4;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .steps li::before {
+    content: counter(st, decimal-leading-zero);
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 30px;
+    height: 30px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .steps li.priority {
+    background: oklch(98% 0.04 22);
+    border-color: var(--crimson-edge);
+  }
+  .steps li.priority::before {
+    background: var(--crimson);
+  }
+  .steps li b { font-weight: 540; }
+  .steps li em { font-style: italic; color: var(--crimson-deep); }
+  .steps li ul {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li ul li {
+    margin: 4px 0 0;
+    padding: 4px 0 4px 14px;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    counter-increment: none;
+    position: relative;
+  }
+  .steps li ul li::before {
+    content: "";
+    position: static;
+    display: inline-block;
+    width: 6px; height: 1.5px;
+    background: var(--ink-mute);
+    color: transparent;
+    margin: 0 8px 4px -10px;
+  }
+
+  /* danger callout */
+  .danger {
+    margin: 4px 14px 18px;
+    padding: 14px 16px 16px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-edge);
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+  }
+  .danger .bang {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--warn-edge);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .danger .lbl {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: oklch(40% 0.13 50);
+    font-weight: 700;
+  }
+  .danger p {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 18, "SOFT" 60;
+    font-size: 15.5px;
+    line-height: 1.42;
+    margin: 4px 0 0;
+    color: var(--ink);
+  }
+  .danger p + p { margin-top: 6px; }
+  .danger ul { margin: 4px 0 0; padding: 0; list-style: none; }
+  .danger ul li {
+    position: relative;
+    padding-left: 14px;
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 18, "SOFT" 60;
+    font-size: 15.5px;
+    line-height: 1.42;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .danger ul li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.7em;
+    width: 7px; height: 1.5px;
+    background: var(--warn-edge);
+  }
+  .danger strong { font-weight: 540; color: var(--ink); }
+
+  /* approval inline */
+  .accred {
+    margin: 0 14px 18px;
+    border-radius: 12px;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sans);
+  }
+  .accred .who {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+  .accred .verdict {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .accred .verdict b {
+    font-style: normal;
+    font-family: var(--sans);
+    font-weight: 600;
+    color: var(--emerald);
+    background: var(--emerald-tint);
+    border: 1px solid oklch(80% 0.12 145);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    margin-right: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .accred .verdict b.cond {
+    color: oklch(40% 0.13 70);
+    background: var(--amber-tint);
+    border-color: oklch(80% 0.14 80);
+  }
+  .accred .verdict b.no {
+    color: var(--crimson-deep);
+    background: var(--crimson-tint);
+    border-color: var(--crimson-edge);
+  }
+
+  .source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    padding: 7px 12px 7px 9px;
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1;
+    margin: 0 4px 6px 0;
+  }
+  .source-pill:hover {
+    background: var(--crimson-tint);
+    border-color: var(--crimson-edge);
+    color: var(--crimson-deep);
+  }
+  .source-pill svg { width: 12px; height: 12px; color: var(--crimson); }
+  .source-pill .pg {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--crimson-deep);
+    font-weight: 500;
+  }
+  .source-row {
+    margin: -4px 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sx-h {
+    margin: 22px 22px 6px;
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     BOTTOM ACTION BAR
+     ========================================================= */
+  .actbar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 14px;
+    z-index: 40;
+    width: min(720px, calc(100vw - 28px));
+    background: oklch(16% 0.014 35);
+    color: white;
+    border-radius: 22px;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 4px;
+    box-shadow: 0 24px 50px -28px oklch(0% 0 0 / 0.55), 0 8px 20px -10px oklch(0% 0 0 / 0.35);
+  }
+  .actbar a, .actbar button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: oklch(78% 0.012 70);
+    text-decoration: none;
+    display: grid;
+    grid-template-rows: 22px auto;
+    place-items: center;
+    gap: 4px;
+    padding: 8px 4px 6px;
+    border-radius: 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 600;
+    min-height: var(--tap);
+    line-height: 1;
+  }
+  .actbar a:hover, .actbar button:hover { background: oklch(28% 0.018 35); color: white; }
+  .actbar a.act { background: oklch(28% 0.018 35); color: white; }
+  .actbar svg { width: 22px; height: 22px; }
+
+  .actbar .call {
+    background: var(--emergency);
+    color: white;
+    grid-column: 4;
+    box-shadow: inset 0 0 0 1px oklch(70% 0.18 22 / 0.4);
+  }
+  .actbar .call:hover { background: oklch(46% 0.24 22); color: white; }
+  .actbar .call .dial {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     SOURCE SHEET
+     ========================================================= */
+  .scrim {
+    position: fixed; inset: 0;
+    background: oklch(16% 0.014 35 / 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms;
+  }
+  body.src-open .scrim { opacity: 1; pointer-events: auto; }
+
+  .source-sheet {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(560px, 100vw);
+    background: var(--paper);
+    z-index: 70;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    transform: translateX(105%);
+    transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    box-shadow: -28px 0 80px -28px oklch(0% 0 0 / 0.4);
+    border-left: 1px solid var(--rule);
+  }
+  body.src-open .source-sheet { transform: none; }
+  .source-sheet header {
+    padding: 14px 14px 14px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .source-sheet .ss-eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    font-weight: 700;
+  }
+  .source-sheet h3 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 36, "SOFT" 50;
+    font-size: 18px;
+    line-height: 1.18;
+    margin: 4px 0 0;
+    font-weight: 460;
+    color: var(--ink);
+  }
+  .source-sheet .pageno {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .source-sheet .pageno b { color: var(--crimson-deep); font-weight: 600; }
+  .source-sheet .ss-close {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+  }
+  .source-sheet .ss-close svg { width: 14px; height: 14px; }
+  .source-sheet .ss-body {
+    overflow: auto;
+    background: oklch(20% 0.018 35);
+    background-image: radial-gradient(800px 220px at 50% 0%, oklch(28% 0.018 35), transparent 60%);
+    padding: 24px 22px 36px;
+  }
+  .page-frame {
+    position: relative;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 30px 80px -40px oklch(0% 0 0 / 0.7);
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .page-frame img { display: block; width: 100%; height: auto; }
+  .page-frame .hl {
+    position: absolute;
+    background: oklch(85% 0.18 22 / 0.28);
+    border: 1.5px solid oklch(60% 0.22 22 / 0.85);
+    border-radius: 3px;
+    pointer-events: none;
+    box-shadow: 0 0 0 6px oklch(85% 0.18 22 / 0.12);
+    transition: top 280ms ease, height 280ms ease, opacity 240ms;
+  }
+  .page-frame .hl-tag {
+    position: absolute;
+    top: 0;
+    background: var(--crimson);
+    color: white;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 3px;
+    line-height: 1;
+    transform: translateY(-110%);
+    margin-left: 0;
+  }
+  .source-sheet footer {
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper);
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+  .source-sheet footer .pager {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .source-sheet footer .pager button {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+  }
+  .source-sheet footer .pager button:hover { background: var(--paper-warm); }
+  .source-sheet footer .pager button:disabled { color: var(--ink-mute); opacity: 0.5; }
+  .source-sheet footer .pager .label {
+    font-family: var(--mono);
+    color: var(--ink-2);
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .source-sheet footer a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* =========================================================
+     BROWSE
+     ========================================================= */
+  .browse-h { padding: 16px 22px 6px; }
+  .browse-h h2 {
+    margin: 4px 0;
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 96, "SOFT" 40;
+    font-size: 32px;
+    letter-spacing: -0.022em;
+    font-weight: 380;
+  }
+  .browse-h .kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+  .browse-h p { color: var(--ink-3); font-size: 13.5px; margin: 0 0 10px; }
+  .browse-h p b { color: var(--ink); }
+
+  .index { margin: 0 14px 24px; }
+  .index .seg {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--rule);
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .index .seg:hover { background: var(--paper-warm); }
+  .index .seg .letter {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--crimson-deep);
+    letter-spacing: -0.02em;
+    font-weight: 380;
+  }
+  .index .seg .name {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 22, "SOFT" 60;
+    font-size: 17px;
+    font-weight: 460;
+  }
+  .index .seg .name em { font-style: italic; color: var(--ink-3); }
+  .index .seg .meta {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--ink-mute);
+    font-family: var(--sans);
+    font-feature-settings: "tnum";
+  }
+  .index .seg .meta .rag {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: -1px;
+  }
+  .rag-r { background: var(--crimson); }
+  .rag-a { background: var(--amber); }
+  .rag-g { background: var(--emerald); }
+
+  /* =========================================================
+     SEARCH overlay
+     ========================================================= */
+  .search-overlay {
+    position: fixed;
+    inset: 0;
+    background: oklch(16% 0.014 35 / 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 80;
+    display: none;
+    padding-top: 80px;
+    justify-content: center;
+  }
+  body.search-open .search-overlay { display: flex; }
+  .search-modal {
+    width: min(640px, calc(100vw - 28px));
+    height: min(560px, calc(100vh - 100px));
+    background: var(--paper);
+    border-radius: 18px;
+    box-shadow: 0 30px 60px -30px oklch(0% 0 0 / 0.4);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+  }
+  .search-modal .input {
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 16px 18px;
+  }
+  .search-modal .input svg { width: 18px; height: 18px; color: var(--ink-mute); }
+  .search-modal input {
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 18px;
+    background: transparent;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .search-modal kbd {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.5px 6px;
+  }
+  .search-modal .results {
+    overflow: auto;
+    padding: 8px 0 14px;
+  }
+  .search-modal .res {
+    padding: 12px 18px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: baseline;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .search-modal .res:hover { background: var(--paper-warm); }
+  .search-modal .res .tag {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--crimson-deep);
+    font-weight: 700;
+    background: var(--crimson-tint);
+    padding: 3px 7px;
+    border-radius: 4px;
+  }
+  .search-modal .res .nm {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 18, "SOFT" 60;
+    font-size: 16px;
+    font-weight: 460;
+  }
+  .search-modal .res .nm em { font-style: italic; color: var(--ink-3); }
+  .search-modal .res .pg {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (min-width: 760px) {
+    .app {
+      box-shadow: 0 30px 60px -40px oklch(0% 0 0 / 0.18);
+      margin-top: 28px;
+      margin-bottom: 28px;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    body {
+      background: oklch(94% 0.016 76);
+      background-image:
+        radial-gradient(900px 380px at 12% -3%, oklch(92% 0.04 28 / 0.6), transparent 60%),
+        radial-gradient(720px 360px at 92% 4%, oklch(94% 0.06 90 / 0.45), transparent 65%);
+      background-attachment: fixed;
+    }
+    .topbar { border-radius: 28px 28px 0 0; }
+  }
+
+  @media (max-width: 380px) {
+    .actbar { grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+    .actbar .search-btn { display: none; }
+  }
+</style>
+</head>
+
+<body data-view="home">
+
+<div class="scrim"></div>
+
+<!-- ============================================
+     SEARCH OVERLAY
+     ============================================ -->
+<div class="search-overlay" role="dialog" aria-modal="true">
+  <div class="search-modal">
+    <div class="input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" placeholder="Search medications, procedures, symptoms…" />
+      <kbd>esc</kbd>
+    </div>
+    <div class="results" id="searchResults">
+      <a class="res" data-go="anaphylaxis"><span class="tag">Emergency</span><span><span class="nm">Anaphylaxis · <em>severe allergic reaction</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="bleed"><span class="tag">Emergency</span><span><span class="nm">Severe bleed · <em>tourniquet, packing</em></span></span><span class="pg">p.16</span></a>
+      <a class="res" data-go="asthma"><span class="tag">Emergency</span><span><span class="nm">Asthma · <em>wheeze, salbutamol</em></span></span><span class="pg">p.56</span></a>
+      <a class="res" data-go="cardiac"><span class="tag">Emergency</span><span><span class="nm">Chest pain · <em>aspirin, GTN</em></span></span><span class="pg">p.31</span></a>
+      <a class="res" data-go="diabetic"><span class="tag">Emergency</span><span><span class="nm">Diabetic · <em>glucose, glucagon</em></span></span><span class="pg">p.32</span></a>
+      <a class="res" data-go="opioid"><span class="tag">Emergency</span><span><span class="nm">Opioid overdose · <em>naloxone</em></span></span><span class="pg">p.44</span></a>
+      <a class="res" data-go="anaphylaxis"><span class="tag">Medication</span><span><span class="nm">Adrenaline <em>(EpiPen, AnaPen)</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="bleed"><span class="tag">Procedure</span><span><span class="nm">Arterial tourniquet</span></span><span class="pg">p.16</span></a>
+      <a class="res" data-go="bleed"><span class="tag">Procedure</span><span><span class="nm">Wound packing · <em>haemostatic dressing</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="anaphylaxis"><span class="tag">Procedure</span><span><span class="nm">Intramuscular injection · <em>IM</em></span></span><span class="pg">p.10</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <header class="topbar">
+    <button class="ic-btn" id="backBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-7 6 7 6"/></svg>
+    </button>
+    <a class="seal" href="#home" data-go="home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 6 13.2 10 17 10 14 12.5 14.8 16.5 12 14.6 9.2 16.5 10 12.5 7 10 10.8 10 12 6Z" fill="white"/>
+        </svg>
+      </span>
+      <span class="name">St John <em>EHS</em></span>
+    </a>
+    <div class="role" role="button" tabindex="0">
+      <span class="swatch">FR</span>
+      <b>First Responder</b>
+    </div>
+  </header>
+
+  <!-- ============================================
+       VIEW · HOME
+       ============================================ -->
+  <section class="view" id="v-home">
+    <div class="home-hd">
+      <div class="kicker">On call · St John EHS</div>
+      <h1 class="question">What's <em>happening?</em></h1>
+      <div class="sub">Pick the closest scenario. <b>Always call Triple Zero (000)</b> for life-threatening emergencies.</div>
+    </div>
+
+    <div class="triage">
+      <a class="tile priority" href="#anaphylaxis" data-go="anaphylaxis">
+        <div class="symptom">Severe <em>allergic</em> reaction</div>
+        <div class="answer"><b>Adrenaline IM</b> · thigh · 500/300/150 mcg</div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="tile priority" href="#bleed" data-go="bleed">
+        <div class="symptom">Severe <em>bleed</em></div>
+        <div class="answer"><b>Pressure</b> · tourniquet · pack</div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="tile" href="#cardiac" data-go="cardiac">
+        <div class="symptom">Crushing <em>chest pain</em></div>
+        <div class="answer"><b>Aspirin 300 mg</b> · GTN per Rx</div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="tile" href="#asthma" data-go="asthma">
+        <div class="symptom">Asthma <em>or</em> wheeze</div>
+        <div class="answer"><b>Salbutamol 4·4·4</b> · spacer</div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="tile" href="#diabetic" data-go="diabetic">
+        <div class="symptom">Low blood <em>sugar</em></div>
+        <div class="answer"><b>Glucose</b> · glucagon if Adv.</div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="tile" href="#opioid" data-go="opioid">
+        <div class="symptom">Suspected <em>opioid</em> overdose</div>
+        <div class="answer"><b>Naloxone IN</b> · airway · 000</div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="tile wide" href="#browse" data-go="browse">
+        <div>
+          <div class="symptom">Browse all medications &amp; procedures</div>
+          <div class="answer">19 medications · 5 procedures · approval matrix</div>
+        </div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+
+    <div class="recent">
+      <h6>Recently used</h6>
+      <ol>
+        <li><span class="pg">19</span><span class="name">Adrenaline <em>(auto-injector)</em></span><span class="when">2 min ago</span></li>
+        <li><span class="pg">16</span><span class="name">Arterial tourniquet</span><span class="when">today</span></li>
+        <li><span class="pg">53</span><span class="name">Paracetamol</span><span class="when">today</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIEW · ANAPHYLAXIS
+       ============================================ -->
+  <section class="view" id="v-anaph">
+    <div class="ph">
+      <div class="kicker"><span class="dot"></span>Emergency · Anaphylaxis</div>
+      <h1>Severe <em>allergic</em> reaction.</h1>
+      <div class="alt">Source — Adrenaline (Epinephrine) auto-injector or ampoule. EpiPen<sup>®</sup>, AnaPen<sup>®</sup>.</div>
+    </div>
+
+    <div class="answer-card">
+      <div class="when">If anaphylaxis: impaired LOC, or symptoms involving more than one body system.</div>
+      <div class="what">Give <strong>adrenaline IM</strong> into the mid-lateral thigh. Hold the auto-injector firmly for <strong>3 seconds</strong>.</div>
+      <div class="doses">
+        <div class="d"><div class="age">Adult 12+</div><div class="num">500<small>mcg</small></div></div>
+        <div class="d"><div class="age">Child 5–11</div><div class="num">300<small>mcg</small></div></div>
+        <div class="d"><div class="age">Child &lt; 5</div><div class="num">150<small>mcg</small></div></div>
+      </div>
+      <div class="why">Repeat every 5 minutes if symptoms remain. Use a different muscle each time.</div>
+    </div>
+
+    <div class="accred">
+      <div>
+        <div class="who">As First Responder · auto-injector</div>
+        <div class="verdict"><b>Approved</b> Ampoule and nebuliser require Advanced Responder.</div>
+      </div>
+    </div>
+
+    <div class="sx-h">Position the patient</div>
+    <ol class="steps">
+      <li class="priority"><b>Lie flat.</b> Do <em>not</em> let them stand or walk.</li>
+      <li>If unconscious, place in the recovery position and give the auto-injector immediately.</li>
+      <li>If pregnant and unconscious, recovery position on the <b>left side</b>.</li>
+      <li>If breathing is difficult, allow the patient to sit with legs outstretched.</li>
+      <li>Hold young children flat, not upright.</li>
+    </ol>
+
+    <div class="source-row">
+      <a class="source-pill" data-pdf="28" data-pg="20" data-title="Position the patient" data-y="9" data-h="22">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;20</span>
+      </a>
+    </div>
+
+    <div class="sx-h">Administer adrenaline IM</div>
+    <ol class="steps">
+      <li class="priority"><b>Inject IM</b> into mid-lateral thigh — or deltoid if thigh inaccessible.</li>
+      <li>Press auto-injector firmly against skin and hold <b>3 seconds</b>.</li>
+      <li>Record drug and time on the Patient Record.</li>
+      <li>Continue basic life support; provide oxygen therapy.</li>
+      <li>Monitor conscious state, pulse, BP, pulse oximetry.</li>
+      <li>If wheeze present, also treat with reliever (salbutamol or ipratropium) — but <em>never delay</em> IM adrenaline.</li>
+      <li><b>Repeat at 5-minute intervals</b> if symptoms remain. Different muscle each time.</li>
+    </ol>
+
+    <div class="danger">
+      <div class="bang">!</div>
+      <div>
+        <div class="lbl">Critical</div>
+        <p>Any patient who has been treated with adrenaline <strong>must</strong> be assessed by a St John healthcare professional or the ambulance service.</p>
+      </div>
+    </div>
+
+    <div class="source-row">
+      <a class="source-pill" data-pdf="28" data-pg="20" data-title="Administer adrenaline, IM" data-y="32" data-h="60">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;20</span>
+      </a>
+      <a class="source-pill" data-pdf="27" data-pg="19" data-title="Indications, doses, route" data-y="6" data-h="92">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;19</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIEW · BLEED
+       ============================================ -->
+  <section class="view" id="v-bleed">
+    <div class="ph">
+      <div class="kicker"><span class="dot"></span>Emergency · Catastrophic haemorrhage</div>
+      <h1>Severe <em>bleed.</em></h1>
+      <div class="alt">Direct pressure first. If unable to control: arterial tourniquet for limbs; haemostatic packing for groin / armpit / neck.</div>
+    </div>
+
+    <div class="answer-card">
+      <div class="when">Severe limb bleed not controlled by firm direct pressure.</div>
+      <div class="what">Apply <strong>tourniquet 5–8 cm</strong> (≈ 3 finger-widths) <strong>above</strong> the bleeding site, directly to the skin. Twist windlass until bleeding stops.</div>
+      <div class="why">Once on, do not remove. Mark application time on the limb. Call Triple Zero (000).</div>
+    </div>
+
+    <div class="danger">
+      <div class="bang">!</div>
+      <div>
+        <div class="lbl">Cautions</div>
+        <ul>
+          <li>Apply <strong>directly to the skin</strong> — never over a joint, wound, clothing, or wet suit.</li>
+          <li>Do not cover the tourniquet with bandages or clothing.</li>
+          <li>Once applied, <strong>do not remove</strong>. Limb will go cold and dusky — this is normal.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sx-h">Apply the tourniquet</div>
+    <ol class="steps">
+      <li class="priority"><b>Follow DRSABCD.</b> Call <em>Triple Zero (000)</em>.</li>
+      <li>Wrap the strap around the bleeding limb.</li>
+      <li>Position <b>5–8 cm above</b> the bleeding site, directly to the skin (forearm, upper arm, leg, or thigh).</li>
+      <li>Pull the strap tight but over the windlass clips.</li>
+      <li class="priority"><b>Twist the windlass</b> until bleeding stops. Warn the conscious patient — significant pain.</li>
+      <li>Secure the windlass to keep it in place.</li>
+      <li>Check bleeding stopped &amp; distal pulse absent. Limb cold + dusky is normal — do not remove.</li>
+      <li>If bleeding does not stop, check position and how it has been applied.</li>
+      <li>If still bleeding, apply a <b>second tourniquet</b> just above the first, if available.</li>
+      <li class="priority"><b>Record application time</b> on the device or on the limb above the tourniquet.</li>
+      <li>Confirm an ambulance has been called — Triple Zero (000).</li>
+    </ol>
+
+    <div class="source-row">
+      <a class="source-pill" data-pdf="23" data-pg="16" data-title="When to use, cautions, steps 1 to 7" data-y="6" data-h="92">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;16</span>
+      </a>
+      <a class="source-pill" data-pdf="25" data-pg="18" data-title="Steps 8 to 11" data-y="6" data-h="22">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;18</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIEW · ASTHMA
+       ============================================ -->
+  <section class="view" id="v-asthma">
+    <div class="ph">
+      <div class="kicker"><span class="dot"></span>Emergency · Asthma / wheeze</div>
+      <h1>Asthma <em>attack.</em></h1>
+      <div class="alt">Salbutamol — the &lsquo;blue puffer&rsquo;.</div>
+    </div>
+
+    <div class="answer-card">
+      <div class="when">Wheeze, persistent cough, or shortness of breath.</div>
+      <div class="what">Give salbutamol via <strong>spacer</strong>: 4 puffs, 4 breaths each, every 4 minutes.</div>
+      <div class="why">Sit the patient up. Reassure. Call 000 if no improvement after one cycle.</div>
+    </div>
+
+    <div class="accred">
+      <div>
+        <div class="who">As First Responder · inhaler</div>
+        <div class="verdict"><b>Approved</b> Salbutamol nebuliser requires Advanced Responder.</div>
+      </div>
+    </div>
+
+    <div class="sx-h">Manage</div>
+    <ol class="steps">
+      <li class="priority"><b>Sit the patient up.</b> Comfortable, leaning slightly forward. Stay calm and reassure.</li>
+      <li>If they have their own reliever, use it first.</li>
+      <li>Salbutamol via spacer: <b>4 puffs · 4 breaths each · every 4 minutes</b>.</li>
+      <li>If first-time wheeze without history, treat as asthma.</li>
+      <li>Provide oxygen therapy if available.</li>
+      <li>Call 000 if no improvement, severe distress, or no salbutamol available.</li>
+    </ol>
+
+    <div class="source-row">
+      <a class="source-pill" data-pdf="64" data-pg="56" data-title="Salbutamol — inhaler" data-y="8" data-h="80">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;56</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIEW · CARDIAC
+       ============================================ -->
+  <section class="view" id="v-cardiac">
+    <div class="ph">
+      <div class="kicker"><span class="dot"></span>Emergency · Acute coronary syndrome</div>
+      <h1>Crushing <em>chest pain.</em></h1>
+      <div class="alt">Aspirin · Glyceryl Trinitrate (only on patient&rsquo;s own prescription).</div>
+    </div>
+
+    <div class="answer-card">
+      <div class="when">Suspected acute coronary syndrome (angina, heart attack).</div>
+      <div class="what">Give <strong>aspirin 300 mg</strong> — chewed if chewable, otherwise swallowed with water.</div>
+      <div class="why">Adult / child 12 +. Skip if known allergy or anti-coagulant (e.g. warfarin).</div>
+    </div>
+
+    <div class="danger">
+      <div class="bang">!</div>
+      <div>
+        <div class="lbl">Caution</div>
+        <p>Cardiac pain may mimic indigestion. If in doubt, <strong>treat as cardiac, not gastric</strong> — request a St John healthcare professional or ambulance as a precaution.</p>
+      </div>
+    </div>
+
+    <div class="sx-h">Manage</div>
+    <ol class="steps">
+      <li class="priority"><b>Sit the patient down</b>, rest, reassure. Loosen tight clothing.</li>
+      <li>Call <em>Triple Zero (000)</em>.</li>
+      <li>Aspirin 300 mg — chewed or swallowed. Adult / child 12 +.</li>
+      <li>If patient has their own GTN spray and prescription, support them to use as directed (First Responder Y², Advanced Y).</li>
+      <li>Monitor pulse, breathing, conscious state. Be ready to perform CPR.</li>
+    </ol>
+
+    <div class="source-row">
+      <a class="source-pill" data-pdf="42" data-pg="34" data-title="Aspirin" data-y="6" data-h="92">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;34</span>
+      </a>
+      <a class="source-pill" data-pdf="44" data-pg="36" data-title="Glyceryl Trinitrate (GTN)" data-y="6" data-h="92">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;36</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIEW · DIABETIC
+       ============================================ -->
+  <section class="view" id="v-diabetic">
+    <div class="ph">
+      <div class="kicker"><span class="dot"></span>Emergency · Hypoglycaemia</div>
+      <h1>Low blood <em>sugar.</em></h1>
+      <div class="alt">Glucose tablets / gel · Glucagon hydrochloride (Advanced).</div>
+    </div>
+
+    <div class="answer-card">
+      <div class="when">Conscious patient, able to swallow safely.</div>
+      <div class="what">Give <strong>glucose</strong> — tablets or gel. Re-dose in 10–15 minutes if no improvement.</div>
+      <div class="why">Unconscious or unable to swallow → recovery position; glucagon IM (Advanced Responder only); 000.</div>
+    </div>
+
+    <div class="accred">
+      <div>
+        <div class="who">As First Responder · glucose</div>
+        <div class="verdict"><b>Approved</b> Glucagon is Advanced Responder only.</div>
+      </div>
+    </div>
+
+    <div class="sx-h">Manage</div>
+    <ol class="steps">
+      <li class="priority"><b>Conscious &amp; able to swallow:</b> give glucose tablets or gel. Sit them down.</li>
+      <li>Re-check in 10–15 minutes. Re-dose if no better.</li>
+      <li>Once recovered, follow with a complex carb (sandwich, fruit) if safe to eat.</li>
+      <li><b>Unconscious:</b> recovery position, do <em>not</em> give anything by mouth, call 000.</li>
+      <li>If Advanced Responder: glucagon IM (1 mg adult, 0.5 mg child &lt; 25 kg).</li>
+    </ol>
+
+    <div class="source-row">
+      <a class="source-pill" data-pdf="40" data-pg="32" data-title="Glucagon hydrochloride" data-y="6" data-h="92">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;32</span>
+      </a>
+      <a class="source-pill" data-pdf="43" data-pg="35" data-title="Glucose" data-y="6" data-h="80">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;35</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIEW · OPIOID OVERDOSE
+       ============================================ -->
+  <section class="view" id="v-opioid">
+    <div class="ph">
+      <div class="kicker"><span class="dot"></span>Emergency · Suspected opioid overdose</div>
+      <h1>Suspected <em>opioid</em> overdose.</h1>
+      <div class="alt">Naloxone — intranasal spray (First Responder) or IM (Advanced).</div>
+    </div>
+
+    <div class="answer-card">
+      <div class="when">Decreased LOC + pin-point pupils + slow / absent breathing.</div>
+      <div class="what">Give <strong>naloxone intranasal</strong>, support airway and breathing, call 000.</div>
+      <div class="why">Repeat as per product instructions if no response after 2–3 minutes.</div>
+    </div>
+
+    <div class="accred">
+      <div>
+        <div class="who">As First Responder · intranasal</div>
+        <div class="verdict"><b>Approved</b> Naloxone IM is Advanced Responder only.</div>
+      </div>
+    </div>
+
+    <div class="sx-h">Manage</div>
+    <ol class="steps">
+      <li class="priority"><b>DRSABCD.</b> Open airway, check breathing.</li>
+      <li>If not breathing normally — start CPR. Call <em>Triple Zero (000)</em>.</li>
+      <li>Administer <b>naloxone intranasal</b> per device instructions.</li>
+      <li>Re-assess every 2–3 minutes. Repeat dose if no response.</li>
+      <li>Place in recovery position once breathing is restored.</li>
+      <li>Stay until ambulance arrives — relapse is possible as naloxone wears off.</li>
+    </ol>
+
+    <div class="source-row">
+      <a class="source-pill" data-pdf="52" data-pg="44" data-title="Naloxone — intranasal or intramuscular" data-y="6" data-h="92">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
+        <span>Source</span><span class="pg">p.&nbsp;44</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIEW · BROWSE
+       ============================================ -->
+  <section class="view" id="v-browse">
+    <div class="browse-h">
+      <div class="kicker">A – Z</div>
+      <h2>Medications &amp; procedures.</h2>
+      <p>Filtered to your accreditation: <b>First Responder</b>. Tap any to view the protocol.</p>
+    </div>
+
+    <div class="index">
+      <a class="seg" data-go="anaphylaxis"><span class="letter">A</span><span><span class="name">Adrenaline <em>(Epinephrine)</em></span><div class="meta"><span class="rag rag-g"></span>Auto-injector approved · ampoule N · nebuliser N · p. 19</div></span></a>
+      <a class="seg" href="#"><span class="letter">A</span><span><span class="name">Aluminium sulphate <em>(Stingose™)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 24</div></span></a>
+      <a class="seg" href="#"><span class="letter">A</span><span><span class="name">Antacid <em>(Mylanta)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 26</div></span></a>
+      <a class="seg" href="#"><span class="letter">A</span><span><span class="name">Antihistamines</span><div class="meta"><span class="rag rag-g"></span>Cetirizine · Fexofenadine · Loratadine · p. 28</div></span></a>
+      <a class="seg" data-go="cardiac"><span class="letter">A</span><span><span class="name">Aspirin <em>(Disprin)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 31</div></span></a>
+      <a class="seg" data-go="diabetic"><span class="letter">G</span><span><span class="name">Glucose <em>tablets / gel</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 35</div></span></a>
+      <a class="seg" href="#"><span class="letter">G</span><span><span class="name">Glyceryl Trinitrate <em>(GTN)</em></span><div class="meta"><span class="rag rag-a"></span>Y² — only with patient&rsquo;s prescription · p. 36</div></span></a>
+      <a class="seg" href="#"><span class="letter">I</span><span><span class="name">Ibuprofen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 38</div></span></a>
+      <a class="seg" href="#"><span class="letter">M</span><span><span class="name">Methoxyflurane <em>(Penthrox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 42</div></span></a>
+      <a class="seg" data-go="opioid"><span class="letter">N</span><span><span class="name">Naloxone <em>— intranasal</em></span><div class="meta"><span class="rag rag-g"></span>IN approved; IM Advanced only · p. 44</div></span></a>
+      <a class="seg" href="#"><span class="letter">N</span><span><span class="name">Nitrous oxide <em>(Entonox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 47</div></span></a>
+      <a class="seg" href="#"><span class="letter">O</span><span><span class="name">Oxygen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 51</div></span></a>
+      <a class="seg" href="#"><span class="letter">P</span><span><span class="name">Paracetamol</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 53</div></span></a>
+      <a class="seg" data-go="asthma"><span class="letter">S</span><span><span class="name">Salbutamol <em>— inhaler</em></span><div class="meta"><span class="rag rag-g"></span>Inhaler approved; nebuliser Advanced only · p. 56</div></span></a>
+      <a class="seg" data-go="bleed"><span class="letter">·</span><span><span class="name">Arterial tourniquet</span><div class="meta">Procedure · p. 16</div></span></a>
+      <a class="seg" href="#"><span class="letter">·</span><span><span class="name">Wound packing</span><div class="meta">Procedure · p. 19</div></span></a>
+      <a class="seg" href="#"><span class="letter">·</span><span><span class="name">Intramuscular injection</span><div class="meta">Procedure · p. 10</div></span></a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="actbar" aria-label="Primary actions">
+  <a class="act" href="#home" data-go="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+    Home
+  </a>
+  <a href="#browse" data-go="browse">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v6H5zM5 14h14v6H5z"/></svg>
+    Index
+  </a>
+  <button class="search-btn" id="openSearch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg>
+    Search
+  </button>
+  <a class="call" href="tel:000">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .55 3.5 1 1 0 0 1-.25 1Z"/></svg>
+    <span class="dial">000</span>
+  </a>
+</nav>
+
+<aside class="source-sheet" aria-label="Source page from PDF" aria-hidden="true">
+  <header>
+    <div>
+      <div class="ss-eyebrow">Source · WIN-EHS-001</div>
+      <h3 id="ssTitle">Page</h3>
+    </div>
+    <div class="pageno">
+      <span>Edition Sept&nbsp;2022</span><br>
+      Printed <b id="ssPg">—</b>
+    </div>
+    <button class="ss-close" id="ssClose" aria-label="Close source">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <div class="ss-body">
+    <div class="page-frame" id="ssFrame">
+      <img id="ssImg" src="" alt="Source page" />
+      <div class="hl" id="ssHl" hidden>
+        <span class="hl-tag">From this page</span>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="pager">
+      <button id="ssPrev" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6 9 12l6 6"/></svg>
+      </button>
+      <span class="label" id="ssLbl">page —</span>
+      <button id="ssNext" aria-label="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <a href="Event Health Services Clinical Protocols Sept 2022 (WIN-EHS-001).pdf" target="_blank" rel="noopener">Open full PDF →</a>
+  </footer>
+</aside>
+
+
+<script>
+  // ===== view router =====
+  const validViews = ['home','anaphylaxis','bleed','asthma','cardiac','diabetic','opioid','browse'];
+  const setView = (name) => {
+    if (!validViews.includes(name)) name = 'home';
+    document.body.dataset.view = name;
+    if (name !== 'home') window.scrollTo({ top: 0 });
+    history.replaceState(null, '', '#' + name);
+    document.querySelectorAll('.actbar a').forEach(a => a.classList.toggle('act',
+      a.dataset.go === name || (name === 'home' && a.dataset.go === 'home')
+    ));
+  };
+  document.body.addEventListener('click', e => {
+    const t = e.target.closest('[data-go]');
+    if (!t) return;
+    e.preventDefault();
+    setView(t.dataset.go);
+    document.body.classList.remove('search-open');
+  });
+  const initial = location.hash ? location.hash.slice(1) : 'home';
+  setView(initial);
+
+  document.getElementById('backBtn').addEventListener('click', () => {
+    if (document.body.dataset.view !== 'home') setView('home');
+  });
+
+  // ===== search overlay =====
+  const openSearch = () => {
+    document.body.classList.add('search-open');
+    setTimeout(() => document.getElementById('searchInput').focus(), 60);
+  };
+  const closeSearch = () => document.body.classList.remove('search-open');
+  document.getElementById('openSearch').addEventListener('click', openSearch);
+  document.querySelector('.search-overlay').addEventListener('click', e => {
+    if (e.target.classList.contains('search-overlay')) closeSearch();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') {
+      closeSearch();
+      hideSheet();
+    }
+  });
+  document.getElementById('searchInput').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('.search-modal .res').forEach(r => {
+      const txt = r.innerText.toLowerCase();
+      r.style.display = (!q || txt.includes(q)) ? '' : 'none';
+    });
+  });
+
+  // ===== source sheet =====
+  let curPdf = null, curPg = null, curTitle = '', curY = 0, curH = 0;
+  function renderSheet() {
+    const padded = String(curPdf).padStart(2, '0');
+    document.getElementById('ssImg').src = `pages/p-${padded}.png`;
+    document.getElementById('ssTitle').textContent = curTitle || 'Page';
+    document.getElementById('ssPg').textContent = curPg ? ('p. ' + curPg) : '—';
+    document.getElementById('ssLbl').textContent = curPg
+      ? `PDF page ${curPdf} · printed p. ${curPg}`
+      : `PDF page ${curPdf}`;
+    const hl = document.getElementById('ssHl');
+    if (curH > 0) {
+      hl.hidden = false;
+      hl.style.left = '4%';
+      hl.style.right = '4%';
+      hl.style.top = curY + '%';
+      hl.style.height = curH + '%';
+    } else {
+      hl.hidden = true;
+    }
+    document.getElementById('ssPrev').disabled = curPdf <= 1;
+    document.getElementById('ssNext').disabled = curPdf >= 84;
+  }
+  function showSheet(pdf, pg, title, y, h) {
+    curPdf = parseInt(pdf, 10);
+    curPg = pg;
+    curTitle = title;
+    curY = +y || 0;
+    curH = +h || 0;
+    renderSheet();
+    document.body.classList.add('src-open');
+    document.querySelector('.source-sheet').setAttribute('aria-hidden','false');
+  }
+  function hideSheet() {
+    document.body.classList.remove('src-open');
+    document.querySelector('.source-sheet').setAttribute('aria-hidden','true');
+  }
+  document.body.addEventListener('click', e => {
+    const t = e.target.closest('[data-pdf][data-pg]');
+    if (!t) return;
+    e.preventDefault();
+    showSheet(t.dataset.pdf, t.dataset.pg, t.dataset.title || 'Page', t.dataset.y, t.dataset.h);
+  });
+  document.getElementById('ssClose').addEventListener('click', hideSheet);
+  document.querySelector('.scrim').addEventListener('click', hideSheet);
+  document.getElementById('ssPrev').addEventListener('click', () => {
+    if (curPdf > 1) {
+      curPdf -= 1;
+      curPg = '';
+      curTitle = 'Adjacent page';
+      curY = 0; curH = 0;
+      renderSheet();
+    }
+  });
+  document.getElementById('ssNext').addEventListener('click', () => {
+    if (curPdf < 84) {
+      curPdf += 1;
+      curPg = '';
+      curTitle = 'Adjacent page';
+      curY = 0; curH = 0;
+      renderSheet();
+    }
+  });
+
+  // tile press feedback
+  document.querySelectorAll('.tile').forEach(t => {
+    t.addEventListener('pointerdown', () => t.style.transition = 'transform 80ms');
+    t.addEventListener('pointerup', () => setTimeout(() => t.style.transition = '', 200));
+  });
+</script>
+
+</body>
+</html>
