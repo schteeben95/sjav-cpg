@@ -9,9 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
-  /* =========================================================
-     TOKENS — designed for outdoors, gloves, and stress
-     ========================================================= */
   :root {
     --paper:        oklch(98.5% 0.006 76);
     --paper-warm:   oklch(96% 0.01 76);
@@ -70,9 +67,6 @@
   ::selection { background: var(--crimson); color: var(--paper); }
   button { font: inherit; cursor: pointer; }
 
-  /* =========================================================
-     APP SHELL
-     ========================================================= */
   .app {
     max-width: 760px;
     margin: 0 auto;
@@ -84,7 +78,6 @@
     padding-bottom: calc(var(--bar-bot) + 16px);
   }
 
-  /* top bar */
   .topbar {
     position: sticky;
     top: 0;
@@ -141,34 +134,45 @@
   .seal .name em { font-style: italic; color: var(--ink-2); font-weight: 380; }
 
   .role {
+    appearance: none;
     height: 40px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 0 12px 0 6px;
+    padding: 0 10px 0 6px;
     border-radius: var(--r-pill);
     background: var(--paper-warm);
     border: 1px solid var(--rule);
     color: var(--ink);
+    font: inherit;
     font-size: 13px;
     line-height: 1;
     margin-right: 6px;
+    cursor: pointer;
+    transition: background 120ms, border-color 120ms;
   }
+  .role:hover { background: var(--paper-edge); border-color: var(--ink-mute); }
+  .role:active { transform: scale(0.97); }
   .role .swatch {
     width: 28px; height: 28px;
-    background: var(--emerald);
     border-radius: 50%;
     display: grid;
     place-items: center;
     color: white;
     font-weight: 700;
     font-size: 11px;
+    transition: background 200ms;
   }
   .role b { font-weight: 600; }
+  .role .caret {
+    width: 12px; height: 12px;
+    color: var(--ink-mute);
+    margin-left: -2px;
+  }
+  .role[data-role="fa"] .swatch { background: oklch(58% 0.16 250); }
+  .role[data-role="fr"] .swatch { background: var(--emerald); }
+  .role[data-role="ar"] .swatch { background: oklch(38% 0.16 19); }
 
-  /* =========================================================
-     VIEWS
-     ========================================================= */
   .view { display: none; }
   body[data-view="home"] #v-home,
   body[data-view="anaphylaxis"] #v-anaph,
@@ -177,16 +181,13 @@
   body[data-view="cardiac"] #v-cardiac,
   body[data-view="diabetic"] #v-diabetic,
   body[data-view="opioid"] #v-opioid,
-  body[data-view="browse"] #v-browse {
+  body[data-view="browse"] #v-browse,
+  body[data-view="med"] #v-med {
     display: block;
   }
 
-  /* =========================================================
-     HOME — TRIAGE GRID
-     ========================================================= */
-  .home-hd {
-    padding: clamp(20px, 4vw, 28px) 22px 8px;
-  }
+  /* HOME */
+  .home-hd { padding: clamp(20px, 4vw, 28px) 22px 8px; }
   .home-hd .question {
     font-family: var(--serif);
     font-variation-settings: "opsz" 80, "SOFT" 50;
@@ -194,20 +195,12 @@
     line-height: 0.98;
     letter-spacing: -0.022em;
     font-weight: 380;
-    color: var(--ink);
     margin: 4px 0 4px;
     text-wrap: balance;
   }
   .home-hd .question em { font-style: italic; color: var(--crimson-deep); }
-  .home-hd .sub {
-    font-family: var(--sans);
-    color: var(--ink-3);
-    font-size: 13px;
-  }
-  .home-hd .sub b {
-    color: var(--crimson-deep);
-    font-weight: 600;
-  }
+  .home-hd .sub { color: var(--ink-3); font-size: 13px; }
+  .home-hd .sub b { color: var(--crimson-deep); font-weight: 600; }
   .home-hd .kicker {
     font-size: 11px;
     text-transform: uppercase;
@@ -244,7 +237,6 @@
   }
   .tile:active { transform: scale(0.985); }
   .tile:hover { border-color: var(--crimson-edge); }
-
   .tile.priority {
     background:
       radial-gradient(180% 120% at 100% 0%, oklch(96% 0.06 22), oklch(99% 0.012 70) 65%),
@@ -260,7 +252,6 @@
     box-shadow: inset 0 0 0 1px var(--crimson-edge);
     pointer-events: none;
   }
-
   .tile .symptom {
     font-family: var(--serif);
     font-variation-settings: "opsz" 60, "SOFT" 40;
@@ -268,24 +259,17 @@
     line-height: 1.02;
     letter-spacing: -0.018em;
     font-weight: 440;
-    color: var(--ink);
     text-wrap: balance;
   }
   .tile .symptom em { font-style: italic; color: var(--crimson-deep); }
-
   .tile .answer {
     margin-top: 10px;
-    font-family: var(--sans);
     font-size: 12.5px;
     color: var(--ink-3);
     line-height: 1.35;
     font-feature-settings: "tnum";
   }
-  .tile .answer b {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
+  .tile .answer b { color: var(--ink); font-weight: 600; }
   .tile .arrow {
     position: absolute;
     top: 14px;
@@ -320,9 +304,7 @@
   .tile.wide .answer { margin: 0; }
   .tile.wide .arrow { position: static; }
 
-  .recent {
-    margin: 8px 22px 24px;
-  }
+  .recent { margin: 8px 22px 24px; }
   .recent h6 {
     margin: 0 0 8px;
     font-size: 11px;
@@ -339,8 +321,10 @@
     padding: 12px 0;
     border-bottom: 1px solid var(--rule);
     align-items: baseline;
+    cursor: pointer;
   }
   .recent li:last-child { border-bottom: 0; }
+  .recent li:hover { background: var(--paper-warm); }
   .recent .pg {
     font-family: var(--mono);
     font-size: 11px;
@@ -354,21 +338,14 @@
     font-weight: 460;
   }
   .recent .name em { font-style: italic; color: var(--ink-3); }
-  .recent .when {
-    font-family: var(--sans);
-    font-size: 11px;
-    color: var(--ink-mute);
-  }
+  .recent .when { font-size: 11px; color: var(--ink-mute); }
 
-  /* =========================================================
-     PROTOCOL VIEW
-     ========================================================= */
+  /* PROTOCOL VIEW */
   .ph { padding: 16px 22px 6px; }
   .ph .kicker {
     display: inline-flex;
     gap: 8px;
     align-items: center;
-    font-family: var(--sans);
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -384,7 +361,7 @@
     margin: 4px 0 0;
     font-family: var(--serif);
     font-variation-settings: "opsz" 144, "SOFT" 30;
-    font-size: clamp(34px, 7vw, 46px);
+    font-size: clamp(32px, 6.4vw, 44px);
     line-height: 0.98;
     letter-spacing: -0.024em;
     font-weight: 380;
@@ -400,12 +377,10 @@
     margin-top: 4px;
   }
 
-  /* answer card */
   .answer-card {
     margin: 14px 14px 18px;
     border-radius: 18px;
-    background:
-      linear-gradient(180deg, oklch(95% 0.06 22) 0%, oklch(98% 0.02 60) 100%);
+    background: linear-gradient(180deg, oklch(95% 0.06 22) 0%, oklch(98% 0.02 60) 100%);
     border: 1px solid var(--crimson-edge);
     padding: 16px 18px 18px;
     position: relative;
@@ -414,7 +389,6 @@
     content: "Do this first";
     position: absolute;
     top: 12px; right: 14px;
-    font-family: var(--sans);
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -431,17 +405,14 @@
   .answer-card .what {
     font-family: var(--serif);
     font-variation-settings: "opsz" 96, "SOFT" 30;
-    font-size: clamp(28px, 6.4vw, 36px);
-    line-height: 1.02;
+    font-size: clamp(26px, 6.4vw, 34px);
+    line-height: 1.04;
     letter-spacing: -0.022em;
     font-weight: 440;
     color: var(--ink);
     text-wrap: balance;
   }
-  .answer-card .what strong {
-    font-weight: 540;
-    color: var(--crimson-deep);
-  }
+  .answer-card .what strong { font-weight: 540; color: var(--crimson-deep); }
   .answer-card .why {
     margin-top: 10px;
     font-family: var(--serif);
@@ -466,7 +437,6 @@
     border: 1px solid oklch(86% 0.06 22);
   }
   .doses .d .age {
-    font-family: var(--sans);
     font-size: 9.5px;
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -482,7 +452,6 @@
     letter-spacing: -0.025em;
     font-weight: 460;
     font-feature-settings: "tnum","lnum";
-    color: var(--ink);
   }
   .doses .d .num small {
     font-size: 12px;
@@ -491,7 +460,6 @@
     font-weight: 400;
   }
 
-  /* steps */
   .steps {
     list-style: none;
     margin: 4px 14px 18px;
@@ -535,9 +503,7 @@
     background: oklch(98% 0.04 22);
     border-color: var(--crimson-edge);
   }
-  .steps li.priority::before {
-    background: var(--crimson);
-  }
+  .steps li.priority::before { background: var(--crimson); }
   .steps li b { font-weight: 540; }
   .steps li em { font-style: italic; color: var(--crimson-deep); }
   .steps li ul {
@@ -566,7 +532,6 @@
     margin: 0 8px 4px -10px;
   }
 
-  /* danger callout */
   .danger {
     margin: 4px 14px 18px;
     padding: 14px 16px 16px;
@@ -584,13 +549,11 @@
     color: white;
     display: grid;
     place-items: center;
-    font-family: var(--sans);
     font-weight: 800;
     font-size: 18px;
     line-height: 1;
   }
   .danger .lbl {
-    font-family: var(--sans);
     font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -614,7 +577,6 @@
     font-variation-settings: "opsz" 18, "SOFT" 60;
     font-size: 15.5px;
     line-height: 1.42;
-    color: var(--ink);
     margin-top: 4px;
   }
   .danger ul li::before {
@@ -626,7 +588,6 @@
   }
   .danger strong { font-weight: 540; color: var(--ink); }
 
-  /* approval inline */
   .accred {
     margin: 0 14px 18px;
     border-radius: 12px;
@@ -636,8 +597,7 @@
     display: grid;
     grid-template-columns: 1fr;
     align-items: center;
-    gap: 10px;
-    font-family: var(--sans);
+    gap: 4px;
   }
   .accred .who {
     font-size: 11px;
@@ -653,7 +613,7 @@
     color: var(--ink);
     margin-top: 2px;
   }
-  .accred .verdict b {
+  .accred .verdict .badge {
     font-style: normal;
     font-family: var(--sans);
     font-weight: 600;
@@ -667,12 +627,12 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
-  .accred .verdict b.cond {
+  .accred .verdict .badge.cond {
     color: oklch(40% 0.13 70);
     background: var(--amber-tint);
     border-color: oklch(80% 0.14 80);
   }
-  .accred .verdict b.no {
+  .accred .verdict .badge.no {
     color: var(--crimson-deep);
     background: var(--crimson-tint);
     border-color: var(--crimson-edge);
@@ -682,7 +642,6 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--sans);
     font-size: 12px;
     color: var(--ink-2);
     background: var(--paper-warm);
@@ -693,6 +652,8 @@
     cursor: pointer;
     line-height: 1;
     margin: 0 4px 6px 0;
+    appearance: none;
+    font-family: var(--sans);
   }
   .source-pill:hover {
     background: var(--crimson-tint);
@@ -715,7 +676,6 @@
 
   .sx-h {
     margin: 22px 22px 6px;
-    font-family: var(--sans);
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -723,9 +683,86 @@
     font-weight: 700;
   }
 
-  /* =========================================================
-     BOTTOM ACTION BAR
-     ========================================================= */
+  /* MED DETAIL specific */
+  .info-grid {
+    margin: 4px 14px 8px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .info-grid .row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule);
+    gap: 14px;
+  }
+  .info-grid .row:last-child { border-bottom: 0; }
+  .info-grid .row .lbl {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .info-grid .row .val {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 18, "SOFT" 60;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .info-grid .row .val em { font-style: italic; color: var(--ink-3); }
+  .info-grid .row .val .schedule-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--crimson-deep);
+    background: var(--crimson-tint);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-style: normal;
+  }
+
+  .clinical-list {
+    list-style: none;
+    margin: 4px 22px 18px;
+    padding: 0;
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 18, "SOFT" 60;
+    font-size: 15.5px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .clinical-list li {
+    position: relative;
+    padding: 5px 0 5px 18px;
+  }
+  .clinical-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.85em;
+    width: 8px; height: 1.5px;
+    background: var(--crimson);
+  }
+  .clinical-list li b { font-weight: 540; }
+  .clinical-list li em { font-style: italic; color: var(--ink-3); }
+
+  .clinical-text {
+    margin: 4px 22px 18px;
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 18, "SOFT" 60;
+    font-size: 15.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .clinical-text em { font-style: italic; color: var(--ink-3); }
+
+  /* BOTTOM BAR */
   .actbar {
     position: fixed;
     left: 50%;
@@ -764,7 +801,6 @@
   .actbar a:hover, .actbar button:hover { background: oklch(28% 0.018 35); color: white; }
   .actbar a.act { background: oklch(28% 0.018 35); color: white; }
   .actbar svg { width: 22px; height: 22px; }
-
   .actbar .call {
     background: var(--emergency);
     color: white;
@@ -780,9 +816,7 @@
     font-weight: 700;
   }
 
-  /* =========================================================
-     SOURCE SHEET
-     ========================================================= */
+  /* SHEETS — common scrim */
   .scrim {
     position: fixed; inset: 0;
     background: oklch(16% 0.014 35 / 0.5);
@@ -792,8 +826,10 @@
     pointer-events: none;
     transition: opacity 200ms;
   }
-  body.src-open .scrim { opacity: 1; pointer-events: auto; }
+  body.src-open .scrim,
+  body.role-open .scrim { opacity: 1; pointer-events: auto; }
 
+  /* SOURCE SHEET */
   .source-sheet {
     position: fixed;
     top: 0; right: 0; bottom: 0;
@@ -875,21 +911,6 @@
     box-shadow: 0 0 0 6px oklch(85% 0.18 22 / 0.12);
     transition: top 280ms ease, height 280ms ease, opacity 240ms;
   }
-  .page-frame .hl-tag {
-    position: absolute;
-    top: 0;
-    background: var(--crimson);
-    color: white;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 3px;
-    line-height: 1;
-    transform: translateY(-110%);
-    margin-left: 0;
-  }
   .source-sheet footer {
     padding: 10px 14px 12px;
     border-top: 1px solid var(--rule);
@@ -897,7 +918,6 @@
     justify-content: space-between;
     align-items: center;
     background: var(--paper);
-    font-family: var(--sans);
     font-size: 12px;
     color: var(--ink-mute);
   }
@@ -930,9 +950,96 @@
     font-weight: 500;
   }
 
-  /* =========================================================
-     BROWSE
-     ========================================================= */
+  /* ROLE PICKER (bottom sheet) */
+  .role-sheet {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 70;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-radius: 24px 24px 0 0;
+    transform: translateY(102%);
+    transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    padding: 14px 16px calc(env(safe-area-inset-bottom, 0) + 22px);
+    max-width: 520px;
+    margin: 0 auto;
+    box-shadow: 0 -28px 80px -28px oklch(0% 0 0 / 0.4);
+  }
+  body.role-open .role-sheet { transform: none; }
+  .role-sheet .grab {
+    width: 40px; height: 4px;
+    background: var(--rule);
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+  .role-sheet h3 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 60, "SOFT" 50;
+    font-size: 22px;
+    line-height: 1.1;
+    margin: 0 4px 4px;
+    font-weight: 420;
+  }
+  .role-sheet .lede {
+    margin: 0 4px 14px;
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  .role-options { display: grid; gap: 10px; }
+  .role-opt {
+    display: grid;
+    grid-template-columns: 44px 1fr 22px;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--paper);
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink);
+    font: inherit;
+    transition: background 120ms, border-color 120ms;
+  }
+  .role-opt:hover { background: var(--paper-warm); }
+  .role-opt[data-selected="true"] {
+    background: var(--crimson-tint);
+    border-color: var(--crimson-edge);
+  }
+  .role-opt .swatch-lg {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .role-opt[data-key="fa"] .swatch-lg { background: oklch(58% 0.16 250); }
+  .role-opt[data-key="fr"] .swatch-lg { background: var(--emerald); }
+  .role-opt[data-key="ar"] .swatch-lg { background: oklch(38% 0.16 19); }
+  .role-opt .role-name {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 36, "SOFT" 60;
+    font-size: 18px;
+    font-weight: 460;
+    letter-spacing: -0.005em;
+  }
+  .role-opt .role-desc {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .role-opt .check {
+    color: var(--crimson);
+    opacity: 0;
+  }
+  .role-opt[data-selected="true"] .check { opacity: 1; }
+  .role-opt .check svg { width: 22px; height: 22px; }
+
+  /* BROWSE */
   .browse-h { padding: 16px 22px 6px; }
   .browse-h h2 {
     margin: 4px 0;
@@ -962,6 +1069,7 @@
     align-items: center;
     text-decoration: none;
     color: var(--ink);
+    cursor: pointer;
   }
   .index .seg:hover { background: var(--paper-warm); }
   .index .seg .letter {
@@ -983,7 +1091,6 @@
     margin-top: 2px;
     font-size: 11.5px;
     color: var(--ink-mute);
-    font-family: var(--sans);
     font-feature-settings: "tnum";
   }
   .index .seg .meta .rag {
@@ -996,10 +1103,9 @@
   .rag-r { background: var(--crimson); }
   .rag-a { background: var(--amber); }
   .rag-g { background: var(--emerald); }
+  .index .seg.restricted .name { color: var(--ink-3); }
 
-  /* =========================================================
-     SEARCH overlay
-     ========================================================= */
+  /* SEARCH */
   .search-overlay {
     position: fixed;
     inset: 0;
@@ -1086,9 +1192,6 @@
     color: var(--ink-mute);
   }
 
-  /* =========================================================
-     RESPONSIVE
-     ========================================================= */
   @media (min-width: 760px) {
     .app {
       box-shadow: 0 30px 60px -40px oklch(0% 0 0 / 0.18);
@@ -1110,17 +1213,17 @@
   @media (max-width: 380px) {
     .actbar { grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
     .actbar .search-btn { display: none; }
+    .role b { display: none; }
+    .role { padding-right: 6px; }
   }
 </style>
 </head>
 
-<body data-view="home">
+<body data-view="home" data-role="fr">
 
 <div class="scrim"></div>
 
-<!-- ============================================
-     SEARCH OVERLAY
-     ============================================ -->
+<!-- ============================================ SEARCH OVERLAY ============================================ -->
 <div class="search-overlay" role="dialog" aria-modal="true">
   <div class="search-modal">
     <div class="input">
@@ -1132,10 +1235,21 @@
       <a class="res" data-go="anaphylaxis"><span class="tag">Emergency</span><span><span class="nm">Anaphylaxis · <em>severe allergic reaction</em></span></span><span class="pg">p.19</span></a>
       <a class="res" data-go="bleed"><span class="tag">Emergency</span><span><span class="nm">Severe bleed · <em>tourniquet, packing</em></span></span><span class="pg">p.16</span></a>
       <a class="res" data-go="asthma"><span class="tag">Emergency</span><span><span class="nm">Asthma · <em>wheeze, salbutamol</em></span></span><span class="pg">p.56</span></a>
-      <a class="res" data-go="cardiac"><span class="tag">Emergency</span><span><span class="nm">Chest pain · <em>aspirin, GTN</em></span></span><span class="pg">p.31</span></a>
+      <a class="res" data-go="cardiac"><span class="tag">Emergency</span><span><span class="nm">Chest pain · <em>aspirin, GTN</em></span></span><span class="pg">p.34</span></a>
       <a class="res" data-go="diabetic"><span class="tag">Emergency</span><span><span class="nm">Diabetic · <em>glucose, glucagon</em></span></span><span class="pg">p.32</span></a>
       <a class="res" data-go="opioid"><span class="tag">Emergency</span><span><span class="nm">Opioid overdose · <em>naloxone</em></span></span><span class="pg">p.44</span></a>
-      <a class="res" data-go="anaphylaxis"><span class="tag">Medication</span><span><span class="nm">Adrenaline <em>(EpiPen, AnaPen)</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="med:adrenaline"><span class="tag">Medication</span><span><span class="nm">Adrenaline <em>(EpiPen, AnaPen)</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="med:methoxyflurane"><span class="tag">Medication</span><span><span class="nm">Methoxyflurane <em>(Penthrox®)</em></span></span><span class="pg">p.53</span></a>
+      <a class="res" data-go="med:paracetamol"><span class="tag">Medication</span><span><span class="nm">Paracetamol <em>(Panadol)</em></span></span><span class="pg">p.68</span></a>
+      <a class="res" data-go="med:aspirin"><span class="tag">Medication</span><span><span class="nm">Aspirin <em>(Disprin)</em></span></span><span class="pg">p.34</span></a>
+      <a class="res" data-go="med:ibuprofen"><span class="tag">Medication</span><span><span class="nm">Ibuprofen</span></span><span class="pg">p.46</span></a>
+      <a class="res" data-go="med:gtn"><span class="tag">Medication</span><span><span class="nm">Glyceryl Trinitrate <em>(GTN)</em></span></span><span class="pg">p.42</span></a>
+      <a class="res" data-go="med:antacid"><span class="tag">Medication</span><span><span class="nm">Antacid <em>(Mylanta)</em></span></span><span class="pg">p.28</span></a>
+      <a class="res" data-go="med:antihistamines"><span class="tag">Medication</span><span><span class="nm">Antihistamines <em>(Cetirizine, Telfast, Zyrtec)</em></span></span><span class="pg">p.30</span></a>
+      <a class="res" data-go="med:stingose"><span class="tag">Medication</span><span><span class="nm">Aluminium sulphate <em>(Stingose™)</em></span></span><span class="pg">p.25</span></a>
+      <a class="res" data-go="med:tears"><span class="tag">Medication</span><span><span class="nm">Artificial tears <em>(Refresh®)</em></span></span><span class="pg">p.32</span></a>
+      <a class="res" data-go="med:oxygen"><span class="tag">Medication</span><span><span class="nm">Oxygen</span></span><span class="pg">p.64</span></a>
+      <a class="res" data-go="med:ondansetron"><span class="tag">Medication</span><span><span class="nm">Ondansetron <em>(anti-emetic)</em></span></span><span class="pg">p.62</span></a>
       <a class="res" data-go="bleed"><span class="tag">Procedure</span><span><span class="nm">Arterial tourniquet</span></span><span class="pg">p.16</span></a>
       <a class="res" data-go="bleed"><span class="tag">Procedure</span><span><span class="nm">Wound packing · <em>haemostatic dressing</em></span></span><span class="pg">p.19</span></a>
       <a class="res" data-go="anaphylaxis"><span class="tag">Procedure</span><span><span class="nm">Intramuscular injection · <em>IM</em></span></span><span class="pg">p.10</span></a>
@@ -1157,15 +1271,14 @@
       </span>
       <span class="name">St John <em>EHS</em></span>
     </a>
-    <div class="role" role="button" tabindex="0">
-      <span class="swatch">FR</span>
-      <b>First Responder</b>
-    </div>
+    <button class="role" id="roleBtn" data-role="fr" aria-label="Change accreditation level">
+      <span class="swatch" id="roleSwatch">FR</span>
+      <b id="roleLabel">First Responder</b>
+      <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
   </header>
 
-  <!-- ============================================
-       VIEW · HOME
-       ============================================ -->
+  <!-- ============================================ HOME ============================================ -->
   <section class="view" id="v-home">
     <div class="home-hd">
       <div class="kicker">On call · St John EHS</div>
@@ -1216,16 +1329,14 @@
     <div class="recent">
       <h6>Recently used</h6>
       <ol>
-        <li><span class="pg">19</span><span class="name">Adrenaline <em>(auto-injector)</em></span><span class="when">2 min ago</span></li>
-        <li><span class="pg">16</span><span class="name">Arterial tourniquet</span><span class="when">today</span></li>
-        <li><span class="pg">53</span><span class="name">Paracetamol</span><span class="when">today</span></li>
+        <li data-go="med:adrenaline"><span class="pg">19</span><span class="name">Adrenaline <em>(auto-injector)</em></span><span class="when">2 min ago</span></li>
+        <li data-go="bleed"><span class="pg">16</span><span class="name">Arterial tourniquet</span><span class="when">today</span></li>
+        <li data-go="med:paracetamol"><span class="pg">68</span><span class="name">Paracetamol</span><span class="when">today</span></li>
       </ol>
     </div>
   </section>
 
-  <!-- ============================================
-       VIEW · ANAPHYLAXIS
-       ============================================ -->
+  <!-- ============================================ ANAPHYLAXIS ============================================ -->
   <section class="view" id="v-anaph">
     <div class="ph">
       <div class="kicker"><span class="dot"></span>Emergency · Anaphylaxis</div>
@@ -1244,10 +1355,10 @@
       <div class="why">Repeat every 5 minutes if symptoms remain. Use a different muscle each time.</div>
     </div>
 
-    <div class="accred">
+    <div class="accred" data-protocol="anaphylaxis">
       <div>
-        <div class="who">As First Responder · auto-injector</div>
-        <div class="verdict"><b>Approved</b> Ampoule and nebuliser require Advanced Responder.</div>
+        <div class="who">As <span data-role-name>First Responder</span></div>
+        <div class="verdict"><span class="badge" data-state>Approved</span><span data-note>Auto-injector approved.</span></div>
       </div>
     </div>
 
@@ -1298,9 +1409,7 @@
     </div>
   </section>
 
-  <!-- ============================================
-       VIEW · BLEED
-       ============================================ -->
+  <!-- ============================================ BLEED ============================================ -->
   <section class="view" id="v-bleed">
     <div class="ph">
       <div class="kicker"><span class="dot"></span>Emergency · Catastrophic haemorrhage</div>
@@ -1312,6 +1421,13 @@
       <div class="when">Severe limb bleed not controlled by firm direct pressure.</div>
       <div class="what">Apply <strong>tourniquet 5–8 cm</strong> (≈ 3 finger-widths) <strong>above</strong> the bleeding site, directly to the skin. Twist windlass until bleeding stops.</div>
       <div class="why">Once on, do not remove. Mark application time on the limb. Call Triple Zero (000).</div>
+    </div>
+
+    <div class="accred" data-protocol="bleed">
+      <div>
+        <div class="who">As <span data-role-name>First Responder</span></div>
+        <div class="verdict"><span class="badge" data-state>Approved</span><span data-note>All EHS levels — tourniquet and wound packing.</span></div>
+      </div>
     </div>
 
     <div class="danger">
@@ -1353,9 +1469,7 @@
     </div>
   </section>
 
-  <!-- ============================================
-       VIEW · ASTHMA
-       ============================================ -->
+  <!-- ============================================ ASTHMA ============================================ -->
   <section class="view" id="v-asthma">
     <div class="ph">
       <div class="kicker"><span class="dot"></span>Emergency · Asthma / wheeze</div>
@@ -1369,10 +1483,10 @@
       <div class="why">Sit the patient up. Reassure. Call 000 if no improvement after one cycle.</div>
     </div>
 
-    <div class="accred">
+    <div class="accred" data-protocol="asthma">
       <div>
-        <div class="who">As First Responder · inhaler</div>
-        <div class="verdict"><b>Approved</b> Salbutamol nebuliser requires Advanced Responder.</div>
+        <div class="who">As <span data-role-name>First Responder</span></div>
+        <div class="verdict"><span class="badge" data-state>Approved</span><span data-note>Salbutamol inhaler approved.</span></div>
       </div>
     </div>
 
@@ -1394,9 +1508,7 @@
     </div>
   </section>
 
-  <!-- ============================================
-       VIEW · CARDIAC
-       ============================================ -->
+  <!-- ============================================ CARDIAC ============================================ -->
   <section class="view" id="v-cardiac">
     <div class="ph">
       <div class="kicker"><span class="dot"></span>Emergency · Acute coronary syndrome</div>
@@ -1408,6 +1520,13 @@
       <div class="when">Suspected acute coronary syndrome (angina, heart attack).</div>
       <div class="what">Give <strong>aspirin 300 mg</strong> — chewed if chewable, otherwise swallowed with water.</div>
       <div class="why">Adult / child 12 +. Skip if known allergy or anti-coagulant (e.g. warfarin).</div>
+    </div>
+
+    <div class="accred" data-protocol="cardiac">
+      <div>
+        <div class="who">As <span data-role-name>First Responder</span></div>
+        <div class="verdict"><span class="badge" data-state>Aspirin approved</span><span data-note>GTN — only with the patient&rsquo;s own prescription.</span></div>
+      </div>
     </div>
 
     <div class="danger">
@@ -1432,16 +1551,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
         <span>Source</span><span class="pg">p.&nbsp;34</span>
       </a>
-      <a class="source-pill" data-pdf="44" data-pg="36" data-title="Glyceryl Trinitrate (GTN)" data-y="6" data-h="92">
+      <a class="source-pill" data-pdf="51" data-pg="42" data-title="Glyceryl Trinitrate (GTN)" data-y="6" data-h="92">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
-        <span>Source</span><span class="pg">p.&nbsp;36</span>
+        <span>Source</span><span class="pg">p.&nbsp;42</span>
       </a>
     </div>
   </section>
 
-  <!-- ============================================
-       VIEW · DIABETIC
-       ============================================ -->
+  <!-- ============================================ DIABETIC ============================================ -->
   <section class="view" id="v-diabetic">
     <div class="ph">
       <div class="kicker"><span class="dot"></span>Emergency · Hypoglycaemia</div>
@@ -1455,10 +1572,10 @@
       <div class="why">Unconscious or unable to swallow → recovery position; glucagon IM (Advanced Responder only); 000.</div>
     </div>
 
-    <div class="accred">
+    <div class="accred" data-protocol="diabetic">
       <div>
-        <div class="who">As First Responder · glucose</div>
-        <div class="verdict"><b>Approved</b> Glucagon is Advanced Responder only.</div>
+        <div class="who">As <span data-role-name>First Responder</span></div>
+        <div class="verdict"><span class="badge" data-state>Approved</span><span data-note>Glucose. Glucagon is Advanced Responder only.</span></div>
       </div>
     </div>
 
@@ -1476,16 +1593,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
         <span>Source</span><span class="pg">p.&nbsp;32</span>
       </a>
-      <a class="source-pill" data-pdf="43" data-pg="35" data-title="Glucose" data-y="6" data-h="80">
+      <a class="source-pill" data-pdf="49" data-pg="40" data-title="Glucose" data-y="6" data-h="80">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M6 21V3h8l6 6v12Z"/></svg>
-        <span>Source</span><span class="pg">p.&nbsp;35</span>
+        <span>Source</span><span class="pg">p.&nbsp;40</span>
       </a>
     </div>
   </section>
 
-  <!-- ============================================
-       VIEW · OPIOID OVERDOSE
-       ============================================ -->
+  <!-- ============================================ OPIOID ============================================ -->
   <section class="view" id="v-opioid">
     <div class="ph">
       <div class="kicker"><span class="dot"></span>Emergency · Suspected opioid overdose</div>
@@ -1499,10 +1614,10 @@
       <div class="why">Repeat as per product instructions if no response after 2–3 minutes.</div>
     </div>
 
-    <div class="accred">
+    <div class="accred" data-protocol="opioid">
       <div>
-        <div class="who">As First Responder · intranasal</div>
-        <div class="verdict"><b>Approved</b> Naloxone IM is Advanced Responder only.</div>
+        <div class="who">As <span data-role-name>First Responder</span></div>
+        <div class="verdict"><span class="badge" data-state>Approved</span><span data-note>Intranasal naloxone. IM is Advanced Responder only.</span></div>
       </div>
     </div>
 
@@ -1524,39 +1639,97 @@
     </div>
   </section>
 
-  <!-- ============================================
-       VIEW · BROWSE
-       ============================================ -->
+  <!-- ============================================ MEDICATION DETAIL (data-driven) ============================================ -->
+  <section class="view" id="v-med">
+    <div class="ph">
+      <div class="kicker"><span class="dot"></span><span id="medKicker">Medication</span></div>
+      <h1 id="medTitle">—</h1>
+      <div class="alt" id="medAlt">—</div>
+    </div>
+
+    <div class="accred" id="medAccred">
+      <div>
+        <div class="who">As <span data-role-name>First Responder</span></div>
+        <div class="verdict"><span class="badge" data-state>—</span><span data-note>—</span></div>
+      </div>
+    </div>
+
+    <div class="info-grid" id="medInfoGrid">
+      <!-- populated by JS via DOM API -->
+    </div>
+
+    <div class="sx-h">Indications</div>
+    <ul class="clinical-list" id="medIndications"></ul>
+
+    <div class="sx-h">Contraindications</div>
+    <ul class="clinical-list" id="medContras"></ul>
+
+    <div id="medPrecautionsBlock" hidden>
+      <div class="sx-h">Precautions</div>
+      <div class="clinical-text" id="medPrecautions"></div>
+    </div>
+
+    <div class="sx-h">Action</div>
+    <ul class="clinical-list" id="medAction"></ul>
+
+    <div class="sx-h">Side effects</div>
+    <ul class="clinical-list" id="medSide"></ul>
+
+    <div id="medAdminBlock" hidden>
+      <div class="sx-h">Administration</div>
+      <ol class="steps" id="medAdmin"></ol>
+    </div>
+
+    <div id="medNotesBlock" hidden>
+      <div class="danger">
+        <div class="bang">i</div>
+        <div>
+          <div class="lbl">Notes</div>
+          <ul id="medNotes"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-row" id="medSourceRow"></div>
+  </section>
+
+  <!-- ============================================ BROWSE ============================================ -->
   <section class="view" id="v-browse">
     <div class="browse-h">
       <div class="kicker">A – Z</div>
       <h2>Medications &amp; procedures.</h2>
-      <p>Filtered to your accreditation: <b>First Responder</b>. Tap any to view the protocol.</p>
+      <p>Filtered to your accreditation: <b id="browseRoleLbl">First Responder</b>. Tap any to view the protocol.</p>
     </div>
 
-    <div class="index">
-      <a class="seg" data-go="anaphylaxis"><span class="letter">A</span><span><span class="name">Adrenaline <em>(Epinephrine)</em></span><div class="meta"><span class="rag rag-g"></span>Auto-injector approved · ampoule N · nebuliser N · p. 19</div></span></a>
-      <a class="seg" href="#"><span class="letter">A</span><span><span class="name">Aluminium sulphate <em>(Stingose™)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 24</div></span></a>
-      <a class="seg" href="#"><span class="letter">A</span><span><span class="name">Antacid <em>(Mylanta)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 26</div></span></a>
-      <a class="seg" href="#"><span class="letter">A</span><span><span class="name">Antihistamines</span><div class="meta"><span class="rag rag-g"></span>Cetirizine · Fexofenadine · Loratadine · p. 28</div></span></a>
-      <a class="seg" data-go="cardiac"><span class="letter">A</span><span><span class="name">Aspirin <em>(Disprin)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 31</div></span></a>
-      <a class="seg" data-go="diabetic"><span class="letter">G</span><span><span class="name">Glucose <em>tablets / gel</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 35</div></span></a>
-      <a class="seg" href="#"><span class="letter">G</span><span><span class="name">Glyceryl Trinitrate <em>(GTN)</em></span><div class="meta"><span class="rag rag-a"></span>Y² — only with patient&rsquo;s prescription · p. 36</div></span></a>
-      <a class="seg" href="#"><span class="letter">I</span><span><span class="name">Ibuprofen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 38</div></span></a>
-      <a class="seg" href="#"><span class="letter">M</span><span><span class="name">Methoxyflurane <em>(Penthrox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 42</div></span></a>
-      <a class="seg" data-go="opioid"><span class="letter">N</span><span><span class="name">Naloxone <em>— intranasal</em></span><div class="meta"><span class="rag rag-g"></span>IN approved; IM Advanced only · p. 44</div></span></a>
-      <a class="seg" href="#"><span class="letter">N</span><span><span class="name">Nitrous oxide <em>(Entonox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 47</div></span></a>
-      <a class="seg" href="#"><span class="letter">O</span><span><span class="name">Oxygen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 51</div></span></a>
-      <a class="seg" href="#"><span class="letter">P</span><span><span class="name">Paracetamol</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 53</div></span></a>
-      <a class="seg" data-go="asthma"><span class="letter">S</span><span><span class="name">Salbutamol <em>— inhaler</em></span><div class="meta"><span class="rag rag-g"></span>Inhaler approved; nebuliser Advanced only · p. 56</div></span></a>
+    <div class="index" id="browseIndex">
+      <a class="seg" data-go="med:adrenaline"><span class="letter">A</span><span><span class="name">Adrenaline <em>(Epinephrine)</em></span><div class="meta"><span class="rag rag-g"></span>Auto-injector approved · ampoule N · nebuliser N · p. 19</div></span></a>
+      <a class="seg" data-go="med:stingose"><span class="letter">A</span><span><span class="name">Aluminium sulphate <em>(Stingose™)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 25</div></span></a>
+      <a class="seg" data-go="med:antacid"><span class="letter">A</span><span><span class="name">Antacid <em>(Mylanta)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 28</div></span></a>
+      <a class="seg" data-go="med:antihistamines"><span class="letter">A</span><span><span class="name">Antihistamines</span><div class="meta"><span class="rag rag-g"></span>Cetirizine · Fexofenadine · Loratadine · p. 30</div></span></a>
+      <a class="seg" data-go="med:tears"><span class="letter">A</span><span><span class="name">Artificial tears <em>(Refresh®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 32</div></span></a>
+      <a class="seg" data-go="med:aspirin"><span class="letter">A</span><span><span class="name">Aspirin <em>(Disprin)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 34</div></span></a>
+      <a class="seg" data-go="med:glucagon"><span class="letter">G</span><span><span class="name">Glucagon hydrochloride</span><div class="meta"><span class="rag rag-r"></span>Advanced Responder only · p. 38</div></span></a>
+      <a class="seg" data-go="med:glucose"><span class="letter">G</span><span><span class="name">Glucose <em>tablets / gel</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 40</div></span></a>
+      <a class="seg" data-go="med:gtn"><span class="letter">G</span><span><span class="name">Glyceryl Trinitrate <em>(GTN)</em></span><div class="meta"><span class="rag rag-a"></span>Y² — only with patient&rsquo;s prescription · p. 42</div></span></a>
+      <a class="seg" data-go="med:ibuprofen"><span class="letter">I</span><span><span class="name">Ibuprofen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 46</div></span></a>
+      <a class="seg" data-go="med:ipratropium"><span class="letter">I</span><span><span class="name">Ipratropium bromide</span><div class="meta"><span class="rag rag-r"></span>Inhaler &amp; nebuliser — Advanced only · p. 48</div></span></a>
+      <a class="seg" data-go="med:methoxyflurane"><span class="letter">M</span><span><span class="name">Methoxyflurane <em>(Penthrox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 53</div></span></a>
+      <a class="seg" data-go="med:naloxone"><span class="letter">N</span><span><span class="name">Naloxone <em>— intranasal / IM</em></span><div class="meta"><span class="rag rag-g"></span>IN approved; IM Advanced only · p. 56</div></span></a>
+      <a class="seg" data-go="med:entonox"><span class="letter">N</span><span><span class="name">Nitrous oxide <em>(Entonox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 60</div></span></a>
+      <a class="seg" data-go="med:ondansetron"><span class="letter">O</span><span><span class="name">Ondansetron <em>(anti-emetic)</em></span><div class="meta"><span class="rag rag-r"></span>Advanced Responder only · p. 62</div></span></a>
+      <a class="seg" data-go="med:oxygen"><span class="letter">O</span><span><span class="name">Oxygen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 64</div></span></a>
+      <a class="seg" data-go="med:paracetamol"><span class="letter">P</span><span><span class="name">Paracetamol <em>(Panadol)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 68</div></span></a>
+      <a class="seg" data-go="med:vaseline"><span class="letter">P</span><span><span class="name">Petroleum jelly <em>(Vaseline)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 71</div></span></a>
+      <a class="seg" data-go="med:salbutamol"><span class="letter">S</span><span><span class="name">Salbutamol <em>— inhaler / nebuliser</em></span><div class="meta"><span class="rag rag-g"></span>Inhaler approved; nebuliser Advanced only · p. 56</div></span></a>
       <a class="seg" data-go="bleed"><span class="letter">·</span><span><span class="name">Arterial tourniquet</span><div class="meta">Procedure · p. 16</div></span></a>
-      <a class="seg" href="#"><span class="letter">·</span><span><span class="name">Wound packing</span><div class="meta">Procedure · p. 19</div></span></a>
-      <a class="seg" href="#"><span class="letter">·</span><span><span class="name">Intramuscular injection</span><div class="meta">Procedure · p. 10</div></span></a>
+      <a class="seg" data-go="bleed"><span class="letter">·</span><span><span class="name">Wound packing</span><div class="meta">Procedure · p. 19</div></span></a>
+      <a class="seg" data-go="anaphylaxis"><span class="letter">·</span><span><span class="name">Intramuscular injection</span><div class="meta">Procedure · p. 10</div></span></a>
     </div>
   </section>
 
 </div>
 
+<!-- BOTTOM ACTION BAR -->
 <nav class="actbar" aria-label="Primary actions">
   <a class="act" href="#home" data-go="home">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
@@ -1576,6 +1749,7 @@
   </a>
 </nav>
 
+<!-- SOURCE SHEET -->
 <aside class="source-sheet" aria-label="Source page from PDF" aria-hidden="true">
   <header>
     <div>
@@ -1593,9 +1767,7 @@
   <div class="ss-body">
     <div class="page-frame" id="ssFrame">
       <img id="ssImg" src="" alt="Source page" />
-      <div class="hl" id="ssHl" hidden>
-        <span class="hl-tag">From this page</span>
-      </div>
+      <div class="hl" id="ssHl" hidden></div>
     </div>
   </div>
   <footer>
@@ -1612,19 +1784,690 @@
   </footer>
 </aside>
 
+<!-- ROLE PICKER (bottom sheet) -->
+<aside class="role-sheet" aria-label="Choose accreditation level" aria-hidden="true">
+  <div class="grab"></div>
+  <h3>Choose your accreditation</h3>
+  <p class="lede">Filters every protocol and the index to what <em>you</em> may administer.</p>
+  <div class="role-options">
+    <button class="role-opt" data-key="fa">
+      <span class="swatch-lg">FA</span>
+      <span>
+        <div class="role-name">First Aider</div>
+        <div class="role-desc">EpiPen (supervised), Stingose, Aspirin, Glucose¹, Salbutamol¹, Paracetamol¹, Vaseline.</div>
+      </span>
+      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></span>
+    </button>
+    <button class="role-opt" data-key="fr">
+      <span class="swatch-lg">FR</span>
+      <span>
+        <div class="role-name">First Responder</div>
+        <div class="role-desc">Most medications. Naloxone IN, GTN with Rx, Methoxyflurane, antihistamines, antacid.</div>
+      </span>
+      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></span>
+    </button>
+    <button class="role-opt" data-key="ar">
+      <span class="swatch-lg">AR</span>
+      <span>
+        <div class="role-name">Advanced Responder</div>
+        <div class="role-desc">All medications and forms — including ampoule adrenaline, glucagon, IM naloxone, ondansetron, ipratropium, nebulisers.</div>
+      </span>
+      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></span>
+    </button>
+  </div>
+</aside>
 
 <script>
-  // ===== view router =====
-  const validViews = ['home','anaphylaxis','bleed','asthma','cardiac','diabetic','opioid','browse'];
-  const setView = (name) => {
-    if (!validViews.includes(name)) name = 'home';
-    document.body.dataset.view = name;
-    if (name !== 'home') window.scrollTo({ top: 0 });
-    history.replaceState(null, '', '#' + name);
-    document.querySelectorAll('.actbar a').forEach(a => a.classList.toggle('act',
-      a.dataset.go === name || (name === 'home' && a.dataset.go === 'home')
-    ));
+  // ============================================
+  // CONSTANTS
+  // ============================================
+  const ROLE_INFO = {
+    fa: { code: 'FA', label: 'First Aider' },
+    fr: { code: 'FR', label: 'First Responder' },
+    ar: { code: 'AR', label: 'Advanced Responder' }
   };
+
+  // Role-aware verdicts for each protocol/medication
+  // state: 'ok' | 'cond' | 'no'
+  const VERDICTS = {
+    anaphylaxis: {
+      fa: ['cond', 'Auto-injector under supervision (Y¹). Ampoule and nebuliser — Advanced only.'],
+      fr: ['ok',   'Auto-injector approved. Ampoule and nebuliser — Advanced only.'],
+      ar: ['ok',   'All forms — auto-injector, ampoule, and nebuliser.']
+    },
+    bleed: {
+      fa: ['ok', 'All EHS levels — tourniquet and wound packing.'],
+      fr: ['ok', 'All EHS levels — tourniquet and wound packing.'],
+      ar: ['ok', 'All EHS levels — tourniquet and wound packing.']
+    },
+    asthma: {
+      fa: ['cond', 'Salbutamol inhaler under supervision (Y¹). Nebuliser — Advanced only.'],
+      fr: ['ok',   'Salbutamol inhaler approved. Nebuliser — Advanced only.'],
+      ar: ['ok',   'Salbutamol inhaler and nebuliser approved.']
+    },
+    cardiac: {
+      fa: ['cond', 'Aspirin only. GTN — First Responder + patient prescription, or Advanced.'],
+      fr: ['ok',   'Aspirin approved. GTN only with the patient&rsquo;s own prescription (Y²).'],
+      ar: ['ok',   'Aspirin and GTN approved.']
+    },
+    diabetic: {
+      fa: ['cond', 'Glucose under supervision (Y¹). Glucagon — Advanced only.'],
+      fr: ['ok',   'Glucose approved. Glucagon — Advanced only.'],
+      ar: ['ok',   'Glucose and glucagon approved.']
+    },
+    opioid: {
+      fa: ['no',   'Naloxone is not approved for First Aiders — call 000, basic life support.'],
+      fr: ['ok',   'Naloxone intranasal approved. IM — Advanced only.'],
+      ar: ['ok',   'Naloxone intranasal and IM approved.']
+    },
+    // Per-medication verdicts
+    adrenaline:    { fa: ['cond','Auto-injector only, under supervision (Y¹).'], fr:['ok','Auto-injector only.'], ar:['ok','All forms.'] },
+    aspirin:       { fa: ['ok','Approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    paracetamol:   { fa: ['cond','Under supervision (Y¹).'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    methoxyflurane:{ fa: ['no','Not approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    ibuprofen:     { fa: ['no','Not approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    gtn:           { fa: ['no','Not approved.'], fr:['cond','Y² — only with the patient&rsquo;s own prescription.'], ar:['ok','Approved.'] },
+    antacid:       { fa: ['no','Not approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    antihistamines:{ fa: ['no','Not approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    stingose:      { fa: ['ok','Approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    tears:         { fa: ['no','Not approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    glucose:       { fa: ['cond','Under supervision (Y¹).'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    glucagon:      { fa: ['no','Not approved.'], fr:['no','Not approved.'], ar:['ok','Approved.'] },
+    naloxone:      { fa: ['no','Not approved.'], fr:['ok','Intranasal approved; IM Advanced only.'], ar:['ok','Intranasal and IM approved.'] },
+    entonox:       { fa: ['no','Not approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    ondansetron:   { fa: ['no','Not approved.'], fr:['no','Not approved.'], ar:['ok','Approved.'] },
+    oxygen:        { fa: ['ok','Approved (within scope).'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    vaseline:      { fa: ['ok','Approved.'], fr:['ok','Approved.'], ar:['ok','Approved.'] },
+    salbutamol:    { fa: ['cond','Inhaler under supervision (Y¹). Nebuliser — Advanced only.'], fr:['ok','Inhaler. Nebuliser — Advanced only.'], ar:['ok','Inhaler and nebuliser.'] },
+    ipratropium:   { fa: ['no','Not approved.'], fr:['no','Not approved.'], ar:['ok','Inhaler and nebuliser approved.'] }
+  };
+
+  const STATE_LABEL = {
+    ok: 'Approved',
+    cond: 'With conditions',
+    no: 'Not approved'
+  };
+
+  // ============================================
+  // MEDICATION DATA — full monographs
+  // ============================================
+  const MEDS = {
+    adrenaline: {
+      name: 'Adrenaline',
+      altLine: '(Epinephrine) — auto-injector or ampoule. EpiPen®, AnaPen®.',
+      schedule: 'S3',
+      printedPg: 19, pdfPg: 27,
+      brand: 'EpiPen®, AnaPen®, Adrenaline',
+      route: 'Intramuscular injection (IM)',
+      presentation: '500 mcg adult / 300 mcg child 5–11 / 150 mcg child < 5. Auto-injector or ampoule.',
+      indications: [
+        'Severe allergic reactions (anaphylaxis), where the patient has an impaired level of consciousness',
+        'Symptoms of severe allergic reaction (anaphylaxis) involving more than one body system'
+      ],
+      contraindications: ['Nil — when used for the indications above.'],
+      action: [
+        'Vasoconstriction — increases blood pressure',
+        'Bronchodilatation — reduces respiratory distress',
+        'Mast cell stabilisation — reduces allergy symptoms'
+      ],
+      sideEffects: ['Tachycardia', 'Hypertension', 'Palpitations'],
+      administration: [
+        'Help the patient to lie flat. Do not allow them to stand or walk.',
+        'If unconscious — recovery position. Give the auto-injector immediately.',
+        'Expose mid-lateral thigh (or deltoid if thigh inaccessible).',
+        'Press auto-injector firmly against the skin and hold for 3 seconds.',
+        'Record drug administration and time on the Patient Record.',
+        'Continue basic life support; oxygen therapy. Monitor pulse, BP, conscious state.',
+        'Repeat at 5-minute intervals if symptoms remain. Different muscle each time.'
+      ],
+      notes: [
+        'Any patient who has been treated with adrenaline must be assessed by a St John healthcare professional or the ambulance service.',
+        'There is no age limit. For patients < 5 years, EpiPen® Junior or AnaPen® Junior should be used.'
+      ]
+    },
+    methoxyflurane: {
+      name: 'Methoxyflurane',
+      altLine: 'Penthrox®. Self-administered analgesic gas.',
+      schedule: 'S4',
+      printedPg: 53, pdfPg: 62,
+      brand: 'Penthrox®',
+      route: 'Inhaled',
+      presentation: '3 ml amber screw-top bottle.',
+      indications: ['Pain relief (severe).'],
+      contraindications: [
+        'Patient unable to understand or comply with instructions for self-administration.',
+        'Reduced level of consciousness (e.g. head injury, drug affected).',
+        'Previous adverse reaction to methoxyflurane by patient or family member.'
+      ],
+      precautions: 'Assess benefits and risks before administering to a pregnant patient.',
+      action: [
+        'Changes the way the patient feels about pain — relieves discomfort.',
+        'Pain relief occurs within 1–2 minutes.',
+        'Effects wear off within 7–10 minutes of ceasing administration.'
+      ],
+      sideEffects: [
+        'May become detached (normal) or drowsy as discomfort is eased.',
+        'Very occasional nausea and vomiting.',
+        'Larger doses than those used for pain relief can cause kidney damage.'
+      ],
+      administration: [
+        'Empty contents of bottle into bottom of an inhaler — absorbed into internal wick.',
+        'The inhaler has clear plastic non-return valve disc which stops vapour being exhaled back through the wick but allows fluid in easily.',
+        'Adult or child: 3 ml. Self-administered via inhaler. The inhaler must be held by the patient so that if they become drowsy, the inhaler falls away from the patient&rsquo;s face. Supervise patient during administration.',
+        'No more than 3 ml is to be emptied into the inhaler at once.',
+        'Maximum dose: 6 ml/day.',
+        'Methoxyflurane is self-administered intermittently, not continuously.'
+      ],
+      notes: []
+    },
+    paracetamol: {
+      name: 'Paracetamol',
+      altLine: 'Panadol, Panamax, Tylenol — for mild to moderate pain and headaches.',
+      schedule: 'S2',
+      printedPg: 68, pdfPg: 77,
+      brand: 'Panadol, Panamax, Tylenol',
+      route: 'Oral',
+      presentation: 'Tablet 500 mg (soluble) · Capsule 500 mg · Elixir (variable concentrations; St John standard 240 mg / 5 ml).',
+      indications: [
+        'Temporary relief of mild to moderate pain',
+        'Headaches'
+      ],
+      contraindications: [
+        'Altered level of consciousness (e.g. due to head injury or drug affected).',
+        'If the patient has already exceeded the maximum daily dosage rates or taken paracetamol in previous 4 hours.',
+        'Known hypersensitivity or allergy to paracetamol.'
+      ],
+      precautions: 'If the patient is taking another medication containing paracetamol (e.g. certain medicines for coughs, colds, sinus congestion, period pain) the presence of paracetamol is declared on the label for these medications.',
+      action: ['Reduces pain and fever.'],
+      sideEffects: [
+        'Nausea, vomiting and allergic reactions in excessive doses.',
+        'Liver failure in excessive doses.'
+      ],
+      administration: [
+        'Adult: self-administered with water. 1–2 tablets every 4–6 hours. Maximum dose 8 tablets in 24 hours.',
+        'Child 7–12 years: administered by parent or guardian with water. ½–1 tablet every 4–6 hours. Maximum dose 4 tablets in 24 hours. Advanced Responders may administer elixir as per instructions on bottle, using a sterile 10 ml syringe.',
+        'Child under 7 years: do not administer paracetamol tablets. Advanced Responders may administer elixir as per instructions on bottle, using a sterile 10 ml syringe.'
+      ],
+      notes: [
+        'Always check the dose before administration as different concentrations exist.',
+        'Discharge advice — if the pain persists, see a Healthcare Professional. Do not exceed the maximum dosage rates.'
+      ]
+    },
+    aspirin: {
+      name: 'Aspirin',
+      altLine: 'Aspro Clear, Disprin — for suspected acute coronary syndrome.',
+      schedule: 'S2',
+      printedPg: 34, pdfPg: 42,
+      brand: 'Aspro Clear, Disprin',
+      route: 'Oral',
+      presentation: 'White tablet 300 mg.',
+      indications: ['An acute coronary syndrome — e.g. angina, heart attack.'],
+      contraindications: ['Known allergy to aspirin.'],
+      precautions: 'Patient taking anti-coagulant medication (e.g. warfarin) or advised by doctor not to take aspirin.',
+      action: [
+        'Reduces pain, inflammation and fever.',
+        'Reduces the effectiveness of blood clotting.'
+      ],
+      sideEffects: [
+        'Possible allergic reaction',
+        'Gastric upset',
+        'Increased bleeding time'
+      ],
+      administration: [
+        'Follow protocol as given in AFA5.',
+        'Adult / child over 12 years: 1 tablet swallowed with water, or chewed if a chewable tablet. Maximum dose 1 tablet (300 mg).',
+        'Child: do not administer to a child under 12 years.'
+      ],
+      notes: [
+        'This is the only authorised use under these guidelines. Aspirin is NOT to be used for pain relief or fever.',
+        'Always check the dose before administration as different concentrations exist.'
+      ]
+    },
+    ibuprofen: {
+      name: 'Ibuprofen',
+      altLine: 'Anti-inflammatory, for mild to moderate pain.',
+      schedule: 'S2',
+      printedPg: 46, pdfPg: 54,
+      brand: 'Nurofen, Advil',
+      route: 'Oral',
+      presentation: 'Tablet or capsule 200 mg.',
+      indications: ['Mild to moderate pain', 'Anti-inflammatory'],
+      contraindications: [
+        'Known hypersensitivity or allergy.',
+        'Active gastric ulcer or recent GI bleed.',
+        'Pregnancy (third trimester).'
+      ],
+      action: ['Anti-inflammatory · analgesic · antipyretic.'],
+      sideEffects: ['GI upset · nausea · headache.'],
+      administration: [
+        'Adult: 1 tablet (200 mg) every 4–6 hours, with food / water.',
+        'Maximum 6 tablets (1200 mg) per 24 hours.',
+        'Do not administer if paracetamol or another NSAID has been taken recently — check with patient.'
+      ],
+      notes: ['Always confirm the dose before administration. For full data including precautions, open the source page.']
+    },
+    gtn: {
+      name: 'Glyceryl Trinitrate (GTN)',
+      altLine: 'Anginine, Nitrospray — for acute coronary syndrome.',
+      schedule: 'S3',
+      printedPg: 42, pdfPg: 51,
+      brand: 'Anginine, Nitrospray',
+      route: 'Sublingual (tablet or spray)',
+      presentation: 'Tablet 300 or 600 micrograms · Spray 400 micrograms per dose.',
+      indications: [
+        'Patients who experience the symptoms they and / or you recognise to be from Acute Coronary Syndrome.'
+      ],
+      contraindications: [
+        'Blood pressure less than 100 mmHg systolic.',
+        'Pulse rate is less than 50 beats per minute (BPM), or greater than 150 BPM.',
+        'Patient has consumed any of the erectile dysfunction drugs i.e. Sildenafil (Viagra) or Vardenafil (Levitra) within the past 24 hours, or Tadalafil (Cialis) within the past 4 days.',
+        'Known allergy or hypersensitivity to GTN.'
+      ],
+      action: ['Dilates the coronary arteries and systemic veins.'],
+      sideEffects: ['Low blood pressure (hypotension)', 'Headache', 'Skin flushing', 'Rapid pulse (tachycardia)'],
+      administration: [
+        'Proceed directly to Step 2 if, during this episode of care, the patient has self-administered a single dose of GTN without relief of chest pain before presentation.',
+        'Use the patient&rsquo;s own GTN; one tablet sublingually (under the tongue) or one spray sublingually.',
+        'Wait 5 minutes. If chest pain persists, repeat — up to a total of 3 doses.',
+        'Note: Date the GTN bottle when first opened and discard all tablets in bottle once the expiry is reached (some brands have expiry dates that are adjusted based on opening, others continue till the printed expiry).'
+      ],
+      notes: [
+        'GTN is only administered as Y² — that is, only with the patient&rsquo;s own prescription — as a First Responder.',
+        'Tablet — sublingual. Spray — sublingual.'
+      ]
+    },
+    antacid: {
+      name: 'Antacid',
+      altLine: 'Mylanta Original — for gastric upset, bloating, heartburn.',
+      schedule: '—',
+      printedPg: 28, pdfPg: 36,
+      brand: 'Mylanta Original',
+      route: 'Oral',
+      presentation: 'Pale yellow chewable tablet, mint or lemon flavoured. 200 mg Magnesium hydroxide, 200 mg Aluminium hydroxide, 20 mg Simethicone.',
+      indications: ['Gastric upset, bloating, flatulence, peptic ulcer, and heartburn.'],
+      contraindications: [
+        'Patient is unable to understand or comply with instructions for self-administration.',
+        'Vomiting.',
+        'Kidney failure.',
+        'Patient has taken medication for heart disease, diabetes, high blood pressure, epilepsy, arthritis, gout, bacterial or fungal infection during the last two hours.',
+        'Patient has been taking antacid tablets continuously for the previous 14 days.'
+      ],
+      precautions: 'Cardiac pain may mimic indigestion. If signs and symptoms appear similar to cardiac chest pain, initiate care in accordance with your clinical accreditation and request a St John healthcare professional or ambulance service as a precaution.',
+      action: [
+        'Aluminium — reacts to help reduce stomach acidity.',
+        'Magnesium hydroxide — reacts to help reduce stomach acidity.',
+        'Simethicone — acts as an antiflatulent and reduces built-up gas in the stomach.'
+      ],
+      sideEffects: ['Constipation and diarrhoea.'],
+      administration: [
+        'Always check the dose before administration.',
+        'Adult / child over 12 years: 2–4 tablets chewed and swallowed, ideally between meals and at bedtime.',
+        'Maximum dose: 3–4 times daily.',
+        'Child: do not administer to a child under 12 years.'
+      ],
+      notes: [
+        'Exercise CAUTION. This medication is associated with several errors. It is frequently under-dosed (too little is administered), administered by the incorrect route (swallowed with water instead of chewed), incorrectly administered when the medicine required was paracetamol, or incorrectly used when the patient was experiencing cardiac chest pain symptoms.'
+      ]
+    },
+    antihistamines: {
+      name: 'Antihistamines',
+      altLine: 'Cetirizine (Zyrtec), Fexofenadine (Telfast), Loratadine (Claratine).',
+      schedule: 'S2',
+      printedPg: 30, pdfPg: 38,
+      brand: 'Claratine, Telfast, Zyrtec',
+      route: 'Oral',
+      presentation: 'Cetirizine (Zyrtec) tablet 10 mg · Fexofenadine (Telfast) tablet 180 mg · Loratadine (Claratine) tablet 10 mg.',
+      indications: ['Seasonal allergy of sneezing, itching, watery eyes, or runny nose.'],
+      contraindications: ['Known allergy to the product.'],
+      precautions: 'Profound hypertension · renal impairment · epilepsy or convulsion risk · pregnancy or lactation · intoxication with alcohol.',
+      action: ['H1-receptor antagonist.'],
+      sideEffects: ['Dry mouth', 'Fatigue', 'Dizziness'],
+      administration: [
+        'Exclude all signs of systemic allergic reaction. If anaphylaxis is identified — move to anaphylaxis management and immediately administer adrenaline.',
+        'Check and record vital signs, including blood pressure.',
+        'Adult / child over 12 years: 1 tablet (regardless of the selected agent) swallowed with water. Maximum dose: 1 tablet in any 24-hour period.',
+        'Child: do not administer to a child under 12 years.'
+      ],
+      notes: [
+        'Always check the dose before administration as different concentrations exist in some of these medications.',
+        'This is the only authorised use under these guidelines. Antihistamines are NOT to be used for systemic allergic reactions (anaphylaxis).'
+      ]
+    },
+    stingose: {
+      name: 'Aluminium sulphate',
+      altLine: 'Stingose™ — for stings, bites, and skin rashes.',
+      schedule: '—',
+      printedPg: 25, pdfPg: 33,
+      brand: 'Stingose™',
+      route: 'Topical',
+      presentation: 'Spray: 20% solution in 25 ml or 100 ml pump bottle. Gel: 3 ml sachet.',
+      indications: [
+        'Pain relief',
+        'Inflammation and itching of stings and bites of most insects and plants — bees, wasps, ants, sea lice, vines, nettles',
+        'May also provide relief for some skin rashes'
+      ],
+      contraindications: ['Sensitivity to Stingose™.'],
+      action: [
+        'Aids in cleaning skin of bacteria',
+        'Relief is within minutes of application'
+      ],
+      sideEffects: ['Rare, but there may be limited short-term skin reactions.'],
+      administration: [
+        'Apply gloves before administering Stingose™.',
+        'After the ice pack has been removed, dry the skin before applying Stingose™ (to avoid run off or dilution).',
+        'Test spray to ensure nozzle works — spray away from the patient.',
+        'Apply quickly and liberally to the patient&rsquo;s affected skin area.',
+        'Wait until the Stingose™ has dried and formed a powder on the skin before considering re-application.',
+        'Avoid contact with eyes or mouth.',
+        'Remove gloves and wash hands.'
+      ],
+      notes: [
+        'Use in sport — permitted.',
+        'In serious stings or bites: seek medical aid as appropriate. Monitor the patient for allergic reaction, particularly if they have a history of reactions.'
+      ]
+    },
+    tears: {
+      name: 'Artificial tears',
+      altLine: 'Refresh® — polyvinyl alcohol, povidone. For irritated, dry, tired eyes.',
+      schedule: '—',
+      printedPg: 32, pdfPg: 40,
+      brand: 'Refresh® (preservative free, single use units)',
+      route: 'Eye drops',
+      presentation: 'Eye drop single-use unit: 1 × 0.4 ml.',
+      indications: ['Relief of irritated, dry, tired eyes.'],
+      contraindications: ['Hypersensitivity to polyvinyl alcohol or povidone.'],
+      precautions: 'Only to be used as eye drops.',
+      action: [
+        'Stabilises the pre-corneal tear film',
+        'Lubricates the eye and increases tears'
+      ],
+      sideEffects: ['Nil.'],
+      administration: [
+        'Ensure container is intact before use.',
+        'Completely twist off tab and pull to remove.',
+        'Apply two (2) drops in each eye. May be repeated up to four (4) times per day.'
+      ],
+      notes: [
+        'Eyes should be cleaned with sterile water or saline before using this medication.',
+        'Preference is to use single-use units; multi-use preparations contain preservatives that should be avoided.',
+        'Discharge advice — avoidance of high particulate content (e.g. smoke) environments is advised following treatment.'
+      ]
+    },
+    glucose: {
+      name: 'Glucose',
+      altLine: 'Tablets / gel — for hypoglycaemia in conscious patients.',
+      schedule: '—', printedPg: 40, pdfPg: 49,
+      brand: 'Glucose tablets / gel',
+      route: 'Oral',
+      presentation: 'Glucose tablets · oral gel.',
+      indications: ['Hypoglycaemia (low blood sugar) in a conscious patient able to swallow.'],
+      contraindications: ['Unconscious or unable to swallow safely.'],
+      action: ['Rapidly raises blood glucose.'],
+      sideEffects: ['Nausea (rare).'],
+      administration: [
+        'Confirm the patient is conscious and able to swallow.',
+        'Give glucose tablets or gel as per packaging.',
+        'Re-check in 10–15 minutes; re-dose if no improvement.',
+        'Once recovered, follow with a complex carbohydrate (sandwich, glass of milk) and resume their next meal as planned.'
+      ],
+      notes: ['If the patient is unconscious or unable to swallow, do not give anything by mouth — call 000 and consider glucagon (Advanced Responder only).']
+    },
+    glucagon: {
+      name: 'Glucagon hydrochloride',
+      altLine: 'GlucaGen® — for severe hypoglycaemia (Advanced Responder only).',
+      schedule: 'S3', printedPg: 38, pdfPg: 46,
+      brand: 'GlucaGen®',
+      route: 'Intramuscular injection (IM)',
+      presentation: '1 mg vial with diluent.',
+      indications: ['Severe hypoglycaemia, particularly when patient is unable to take oral glucose.'],
+      contraindications: ['Known hypersensitivity to glucagon.'],
+      action: ['Stimulates glycogen breakdown in the liver to release glucose.'],
+      sideEffects: ['Nausea · vomiting after recovery.'],
+      administration: [
+        'Adult: 1 mg IM into mid-lateral thigh or deltoid.',
+        'Child < 25 kg: 0.5 mg IM.',
+        'Place patient in recovery position.',
+        'Once conscious and able to swallow, follow with oral glucose then a complex carbohydrate.'
+      ],
+      notes: ['Glucagon is Advanced Responder only. For First Responder: use glucose orally or call 000.']
+    },
+    naloxone: {
+      name: 'Naloxone',
+      altLine: 'Nyxoid®, Narcan® — opioid antagonist.',
+      schedule: 'S3', printedPg: 56, pdfPg: 65,
+      brand: 'Nyxoid®, Narcan®',
+      route: 'Intranasal (IN) or Intramuscular (IM — Advanced)',
+      presentation: 'Pre-filled intranasal spray or IM ampoule.',
+      indications: ['Suspected opioid overdose with decreased LOC and slow / absent breathing.'],
+      contraindications: ['Nil in life-threatening overdose.'],
+      action: ['Competitive opioid receptor antagonist — reverses respiratory depression.'],
+      sideEffects: ['Withdrawal symptoms · agitation on waking.'],
+      administration: [
+        'DRSABCD. Open airway, check breathing.',
+        'Administer naloxone IN per device instructions (typically one nostril, repeat in other if needed).',
+        'Re-assess every 2–3 minutes; repeat dose if no response.',
+        'Place in recovery position once breathing is restored.',
+        'Stay until ambulance arrives — relapse is possible as naloxone wears off.'
+      ],
+      notes: ['IM naloxone is Advanced Responder only. For First Responder: intranasal only.']
+    },
+    entonox: {
+      name: 'Nitrous oxide',
+      altLine: 'Entonox® — analgesic gas, self-administered.',
+      schedule: 'S4', printedPg: 60, pdfPg: 69,
+      brand: 'Entonox®',
+      route: 'Inhaled',
+      presentation: '50% nitrous oxide / 50% oxygen, demand valve.',
+      indications: ['Moderate to severe pain — labour, fractures, burns.'],
+      contraindications: ['Pneumothorax · diving emergencies (decompression illness) · head injury with reduced LOC · bowel obstruction.'],
+      action: ['Analgesia and mild sedation.'],
+      sideEffects: ['Nausea · light-headedness · drowsiness.'],
+      administration: [
+        'Patient holds the demand valve themselves and breathes through the mouthpiece.',
+        'If they become drowsy, the mouthpiece falls away — built-in safety.',
+        'Use in well-ventilated area; staff exposure limits apply.'
+      ],
+      notes: ['Entonox is self-administered intermittently.']
+    },
+    ondansetron: {
+      name: 'Ondansetron',
+      altLine: 'Zofran® — anti-emetic (Advanced Responder only).',
+      schedule: 'S4', printedPg: 63, pdfPg: 72,
+      brand: 'Zofran®',
+      route: 'Oral / wafer',
+      presentation: '4 mg wafer or oral.',
+      indications: ['Nausea or vomiting in many presentations. When appropriate, try small oral fluid intake.'],
+      contraindications: ['Known hypersensitivity.'],
+      action: ['5-HT3 receptor antagonist.'],
+      sideEffects: ['Headache · constipation.'],
+      administration: [
+        'Rest in a position of comfort.',
+        'Provide emesis bag and cleaning towels.',
+        'Oxygen via nasal prongs (usually low flow) can help in some conditions.',
+        'Hydration is a factor in many presentations. When appropriate, try small oral fluid intake.',
+        'Adult (12 years and over): 4 mg single repeat dose 4 mg after 10 minutes (maximum total 8 mg).',
+        'Record drug administration and time on the Patient Record.',
+        'Continue basic care — monitor vital signs. When practicable, record observations onto a Patient Record. Small amounts of oral fluid may be introduced cautiously as tolerated by the patient. Or wafer or orally disintegrating tablet — place on top of the tongue to dissolve, then swallow.'
+      ],
+      notes: ['Nausea and vomiting associated with diarrhoea is suspicious for gastrointestinal illness. Gastrointestinal illness is frequently highly infectious. All staff involved in care should wear contact and droplet PPE. The patient should be managed away from others, and strongly advised not to return to the event due to the risk of transmission to others. Engage a St John Healthcare Professional for advice.']
+    },
+    oxygen: {
+      name: 'Oxygen',
+      altLine: 'Gas essential for life.',
+      schedule: '—', printedPg: 64, pdfPg: 73,
+      brand: 'Oxygen',
+      route: 'Inhaled — nasal prongs, therapy mask, non-rebreather mask, BVM, IPPV',
+      presentation: 'White cylinder, containing 100% medical oxygen.',
+      indications: [
+        'Assist in resuscitation of non-breathing patient.',
+        'Lack of oxygen due to injury or medical condition (e.g. gas or smoke inhalation).',
+        'Therapy for breathing patient (e.g. unconsciousness, shock, head injury, pregnancy).'
+      ],
+      contraindications: ['None.'],
+      precautions: 'Patients with chronic obstructive pulmonary disease.',
+      action: ['Oxygen replacement / supplementation.'],
+      sideEffects: [],
+      administration: [
+        'Slight breathing difficulty — 2–4 lpm via nasal prongs.',
+        'Sickness or injury with ongoing vomiting or use of methoxyflurane — 15 lpm (can be tolerated if higher flow rates are need).',
+        'Mild–moderate breathing difficulty — 8 lpm via therapy mask.',
+        'Moderate breathing difficulty — 15 lpm via non-rebreather mask.',
+        'Gas or smoke inhalation, diving emergencies, severe breathing difficulty, shallow or no breathing — 15 lpm via non-rebreather mask or 100% via BVM. IPPV or 100% via bag/mask.',
+        'For patients who do not have critical illness (most patients) — where pulse oximeter is available, or the patient has a critical illness: titrate the flow rate and method to the patient&rsquo;s SpO₂ reading. Confirm a reliable SpO₂ trace (with good waveform or green light), and target an SpO₂ of 92% or above (88% or above for patients with COPD).'
+      ],
+      notes: [
+        'Use caution when administering oxygen near a naked flame, as there is a risk of fire or explosion, or when using compressed gases.',
+        'The patient&rsquo;s condition determines the appropriate flow rate. When in doubt, use a high flow rate. Some conscious patients may be uncomfortable with high-rate oxygen administered through a therapy mask. If so, consider using nasal prongs.',
+        'Some patients with a decreased level of consciousness, or children, may refuse to have a therapy mask applied. If the patient is uncooperative, do not insist or upset the patient.',
+        'Patients with chronic obstructive pulmonary disease (e.g. emphysema, chronic bronchitis) and in respiratory distress still require oxygen.',
+        'Reference — Advanced resuscitation, SJAA, 2020.'
+      ]
+    },
+    vaseline: {
+      name: 'Petroleum jelly',
+      altLine: 'Vaseline — protective ointment.',
+      schedule: '—', printedPg: 71, pdfPg: 80,
+      brand: 'Vaseline',
+      route: 'Topical',
+      presentation: 'Tub or tube.',
+      indications: ['Protection of dry skin, lip balm, minor abrasions.'],
+      contraindications: ['Open wounds (deep) · severe burns.'],
+      action: ['Occlusive barrier — retains skin moisture.'],
+      sideEffects: ['Rare.'],
+      administration: ['Apply a thin layer to the affected area as needed.'],
+      notes: []
+    },
+    salbutamol: {
+      name: 'Salbutamol',
+      altLine: 'Ventolin® — short-acting bronchodilator.',
+      schedule: 'S3 (inhaler) / S4 (nebuliser)',
+      printedPg: 56, pdfPg: 64,
+      brand: 'Ventolin®, Asmol®',
+      route: 'Inhaled (inhaler with spacer / nebuliser)',
+      presentation: 'Inhaler 100 mcg per actuation · Nebule 5 mg / 2.5 ml.',
+      indications: ['Asthma · wheeze · respiratory distress with bronchospasm.'],
+      contraindications: ['Nil for the indications above.'],
+      action: ['β2-agonist — relaxes bronchial smooth muscle.'],
+      sideEffects: ['Tremor · tachycardia.'],
+      administration: [
+        'Sit the patient up and reassure.',
+        'Inhaler via spacer — 4 puffs, 4 breaths each, every 4 minutes.',
+        'For severe asthma where Advanced Responder available — nebuliser 5 mg via mask, oxygen-driven.',
+        'Provide oxygen therapy as needed.',
+        'Re-assess after each cycle. Call 000 if no improvement.'
+      ],
+      notes: ['Inhaler — Y¹ for First Aider (under supervision), Y for First Responder, Y for Advanced. Nebuliser — Advanced only.']
+    },
+    ipratropium: {
+      name: 'Ipratropium bromide',
+      altLine: 'Atrovent® — anticholinergic bronchodilator (Advanced Responder only).',
+      schedule: 'S4', printedPg: 48, pdfPg: 57,
+      brand: 'Atrovent®',
+      route: 'Inhaled (inhaler / nebuliser)',
+      presentation: 'Inhaler 21 mcg per actuation · Nebule 250 / 500 mcg.',
+      indications: ['Severe asthma · severe bronchospasm — typically combined with salbutamol.'],
+      contraindications: ['Known hypersensitivity to ipratropium or atropine derivatives.'],
+      action: ['Anticholinergic — additional bronchodilation.'],
+      sideEffects: ['Dry mouth.'],
+      administration: ['Per device instructions; combined with salbutamol where indicated. Advanced Responder only.'],
+      notes: ['Ipratropium (inhaler and nebuliser) is Advanced Responder only.']
+    }
+  };
+
+  // Page coordinates for the source highlight, by med key
+  const MED_REGIONS = {
+    adrenaline: { y: 6, h: 92 },
+    methoxyflurane: { y: 6, h: 92 },
+    paracetamol: { y: 6, h: 92 },
+    aspirin: { y: 6, h: 92 },
+    ibuprofen: { y: 6, h: 92 },
+    gtn: { y: 6, h: 92 },
+    antacid: { y: 6, h: 92 },
+    antihistamines: { y: 6, h: 92 },
+    stingose: { y: 6, h: 92 },
+    tears: { y: 6, h: 92 },
+    glucose: { y: 6, h: 92 },
+    glucagon: { y: 6, h: 92 },
+    naloxone: { y: 6, h: 92 },
+    entonox: { y: 6, h: 92 },
+    ondansetron: { y: 6, h: 92 },
+    oxygen: { y: 6, h: 92 },
+    vaseline: { y: 6, h: 92 },
+    salbutamol: { y: 6, h: 92 },
+    ipratropium: { y: 6, h: 92 }
+  };
+
+  // ============================================
+  // ROLE STATE
+  // ============================================
+  const ROLE_KEY = 'sjav-role';
+  let currentRole = (localStorage.getItem(ROLE_KEY) || 'fr');
+  if (!ROLE_INFO[currentRole]) currentRole = 'fr';
+
+  function setRole(key) {
+    if (!ROLE_INFO[key]) return;
+    currentRole = key;
+    localStorage.setItem(ROLE_KEY, key);
+    document.body.dataset.role = key;
+    const info = ROLE_INFO[key];
+    document.getElementById('roleSwatch').textContent = info.code;
+    document.getElementById('roleLabel').textContent = info.label;
+    document.getElementById('roleBtn').dataset.role = key;
+    document.getElementById('browseRoleLbl').textContent = info.label;
+    // selected state on options
+    document.querySelectorAll('.role-opt').forEach(o => {
+      o.dataset.selected = (o.dataset.key === key) ? 'true' : 'false';
+    });
+    refreshAccredAll();
+  }
+
+  function refreshAccredAll() {
+    document.querySelectorAll('.accred[data-protocol]').forEach(el => {
+      const proto = el.dataset.protocol;
+      applyVerdict(el, proto);
+    });
+    // medication detail accred is updated when medication is rendered
+  }
+
+  function applyVerdict(el, key) {
+    const v = (VERDICTS[key] || {})[currentRole];
+    if (!v) return;
+    const [state, note] = v;
+    const info = ROLE_INFO[currentRole];
+    const nameEl = el.querySelector('[data-role-name]');
+    const stateEl = el.querySelector('[data-state]');
+    const noteEl = el.querySelector('[data-note]');
+    if (nameEl) nameEl.textContent = info.label;
+    if (stateEl) {
+      stateEl.textContent = STATE_LABEL[state];
+      stateEl.className = 'badge' + (state === 'cond' ? ' cond' : (state === 'no' ? ' no' : ''));
+    }
+    if (noteEl) noteEl.textContent = note;
+  }
+
+  // ============================================
+  // VIEW ROUTER
+  // ============================================
+  const validViews = ['home','anaphylaxis','bleed','asthma','cardiac','diabetic','opioid','browse','med'];
+
+  function setView(name, arg) {
+    let view = name;
+    if (name && name.startsWith('med:')) {
+      view = 'med';
+      arg = name.slice(4);
+    }
+    if (!validViews.includes(view)) view = 'home';
+    document.body.dataset.view = view;
+    if (view !== 'home') window.scrollTo({ top: 0 });
+    history.replaceState(null, '', '#' + (arg ? `med:${arg}` : view));
+    document.querySelectorAll('.actbar a').forEach(a => a.classList.toggle('act',
+      a.dataset.go === view || (view === 'home' && a.dataset.go === 'home')
+    ));
+    if (view === 'med' && arg) {
+      renderMed(arg);
+    }
+  }
+
   document.body.addEventListener('click', e => {
     const t = e.target.closest('[data-go]');
     if (!t) return;
@@ -1632,14 +2475,18 @@
     setView(t.dataset.go);
     document.body.classList.remove('search-open');
   });
-  const initial = location.hash ? location.hash.slice(1) : 'home';
-  setView(initial);
+
+  // boot from hash
+  const initialHash = location.hash ? location.hash.slice(1) : 'home';
+  setView(initialHash);
 
   document.getElementById('backBtn').addEventListener('click', () => {
     if (document.body.dataset.view !== 'home') setView('home');
   });
 
-  // ===== search overlay =====
+  // ============================================
+  // SEARCH
+  // ============================================
   const openSearch = () => {
     document.body.classList.add('search-open');
     setTimeout(() => document.getElementById('searchInput').focus(), 60);
@@ -1654,6 +2501,7 @@
     if (e.key === 'Escape') {
       closeSearch();
       hideSheet();
+      hideRole();
     }
   });
   document.getElementById('searchInput').addEventListener('input', e => {
@@ -1664,7 +2512,143 @@
     });
   });
 
-  // ===== source sheet =====
+  // ============================================
+  // MEDICATION DETAIL RENDERING (no innerHTML)
+  // ============================================
+  function clearChildren(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+  function renderListIntoEl(targetId, items, opts) {
+    const el = document.getElementById(targetId);
+    clearChildren(el);
+    (items || []).forEach(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      el.appendChild(li);
+    });
+    // hide containing block when empty (used for some sections)
+    if (opts && opts.hideEmpty) {
+      const block = el.parentElement;
+      block.hidden = !(items && items.length);
+    }
+  }
+
+  function renderInfoGrid(med) {
+    const el = document.getElementById('medInfoGrid');
+    clearChildren(el);
+    const rows = [
+      ['Brand', med.brand],
+      ['Schedule', med.schedule],
+      ['Route', med.route],
+      ['Presentation', med.presentation]
+    ];
+    rows.forEach(([lbl, val]) => {
+      if (!val) return;
+      const row = document.createElement('div');
+      row.className = 'row';
+      const lblEl = document.createElement('div');
+      lblEl.className = 'lbl';
+      lblEl.textContent = lbl;
+      const valEl = document.createElement('div');
+      valEl.className = 'val';
+      valEl.textContent = val;
+      row.appendChild(lblEl);
+      row.appendChild(valEl);
+      el.appendChild(row);
+    });
+  }
+
+  function renderSourceRow(med, key) {
+    const el = document.getElementById('medSourceRow');
+    clearChildren(el);
+    const region = MED_REGIONS[key] || { y: 6, h: 92 };
+    const a = document.createElement('a');
+    a.className = 'source-pill';
+    a.dataset.pdf = med.pdfPg;
+    a.dataset.pg = med.printedPg;
+    a.dataset.title = med.name;
+    a.dataset.y = region.y;
+    a.dataset.h = region.h;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M14 3v6h6M6 21V3h8l6 6v12Z');
+    svg.appendChild(p);
+    a.appendChild(svg);
+    const lbl = document.createElement('span');
+    lbl.textContent = 'Source';
+    a.appendChild(lbl);
+    const pg = document.createElement('span');
+    pg.className = 'pg';
+    pg.textContent = `p. ${med.printedPg}`;
+    a.appendChild(pg);
+    el.appendChild(a);
+  }
+
+  function renderMed(key) {
+    const med = MEDS[key];
+    if (!med) {
+      document.getElementById('medTitle').textContent = 'Not found';
+      document.getElementById('medAlt').textContent = `No data for "${key}".`;
+      return;
+    }
+    document.getElementById('medKicker').textContent = `Medication · Schedule ${med.schedule}`;
+    document.getElementById('medTitle').textContent = med.name;
+    document.getElementById('medAlt').textContent = med.altLine || '';
+
+    // accred — apply current role's verdict
+    const accredEl = document.getElementById('medAccred');
+    accredEl.dataset.protocol = key;
+    applyVerdict(accredEl, key);
+
+    renderInfoGrid(med);
+    renderListIntoEl('medIndications', med.indications);
+    renderListIntoEl('medContras', med.contraindications);
+    if (med.precautions) {
+      document.getElementById('medPrecautionsBlock').hidden = false;
+      document.getElementById('medPrecautions').textContent = med.precautions;
+    } else {
+      document.getElementById('medPrecautionsBlock').hidden = true;
+    }
+    renderListIntoEl('medAction', med.action);
+    renderListIntoEl('medSide', med.sideEffects);
+
+    // administration steps
+    const adminEl = document.getElementById('medAdmin');
+    clearChildren(adminEl);
+    if (med.administration && med.administration.length) {
+      med.administration.forEach(step => {
+        const li = document.createElement('li');
+        li.textContent = step;
+        adminEl.appendChild(li);
+      });
+      document.getElementById('medAdminBlock').hidden = false;
+    } else {
+      document.getElementById('medAdminBlock').hidden = true;
+    }
+
+    // notes
+    const notesUl = document.getElementById('medNotes');
+    clearChildren(notesUl);
+    if (med.notes && med.notes.length) {
+      med.notes.forEach(n => {
+        const li = document.createElement('li');
+        li.textContent = n;
+        notesUl.appendChild(li);
+      });
+      document.getElementById('medNotesBlock').hidden = false;
+    } else {
+      document.getElementById('medNotesBlock').hidden = true;
+    }
+
+    renderSourceRow(med, key);
+  }
+
+  // ============================================
+  // SOURCE SHEET
+  // ============================================
   let curPdf = null, curPg = null, curTitle = '', curY = 0, curH = 0;
   function renderSheet() {
     const padded = String(curPdf).padStart(2, '0');
@@ -1708,24 +2692,32 @@
     showSheet(t.dataset.pdf, t.dataset.pg, t.dataset.title || 'Page', t.dataset.y, t.dataset.h);
   });
   document.getElementById('ssClose').addEventListener('click', hideSheet);
-  document.querySelector('.scrim').addEventListener('click', hideSheet);
+  document.querySelector('.scrim').addEventListener('click', () => { hideSheet(); hideRole(); });
   document.getElementById('ssPrev').addEventListener('click', () => {
-    if (curPdf > 1) {
-      curPdf -= 1;
-      curPg = '';
-      curTitle = 'Adjacent page';
-      curY = 0; curH = 0;
-      renderSheet();
-    }
+    if (curPdf > 1) { curPdf -= 1; curPg = ''; curTitle = 'Adjacent page'; curY = 0; curH = 0; renderSheet(); }
   });
   document.getElementById('ssNext').addEventListener('click', () => {
-    if (curPdf < 84) {
-      curPdf += 1;
-      curPg = '';
-      curTitle = 'Adjacent page';
-      curY = 0; curH = 0;
-      renderSheet();
-    }
+    if (curPdf < 84) { curPdf += 1; curPg = ''; curTitle = 'Adjacent page'; curY = 0; curH = 0; renderSheet(); }
+  });
+
+  // ============================================
+  // ROLE PICKER
+  // ============================================
+  function showRole() {
+    document.body.classList.add('role-open');
+    document.querySelector('.role-sheet').setAttribute('aria-hidden','false');
+  }
+  function hideRole() {
+    document.body.classList.remove('role-open');
+    document.querySelector('.role-sheet').setAttribute('aria-hidden','true');
+  }
+  document.getElementById('roleBtn').addEventListener('click', showRole);
+  document.querySelectorAll('.role-opt').forEach(o => {
+    o.addEventListener('click', () => {
+      setRole(o.dataset.key);
+      // close after a short delay so user sees the check
+      setTimeout(hideRole, 220);
+    });
   });
 
   // tile press feedback
@@ -1733,6 +2725,11 @@
     t.addEventListener('pointerdown', () => t.style.transition = 'transform 80ms');
     t.addEventListener('pointerup', () => setTimeout(() => t.style.transition = '', 200));
   });
+
+  // ============================================
+  // BOOT
+  // ============================================
+  setRole(currentRole); // applies the persisted role and refreshes verdicts
 </script>
 
 </body>
