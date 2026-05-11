@@ -1,0 +1,1497 @@
+{
+  "2": [
+    {
+      "name": "Governance",
+      "y_pct": 9.81,
+      "h_pct": 17.4
+    },
+    {
+      "name": "Governance",
+      "y_pct": 27.21,
+      "h_pct": 44.0
+    },
+    {
+      "name": "Governance",
+      "y_pct": 71.21,
+      "h_pct": 20.81
+    },
+    {
+      "name": "Governance",
+      "y_pct": 92.02,
+      "h_pct": 4.42
+    }
+  ],
+  "3": [
+    {
+      "name": "Administration",
+      "y_pct": 22.32,
+      "h_pct": 74.12
+    }
+  ],
+  "5": [
+    {
+      "name": "Governance",
+      "y_pct": 43.4,
+      "h_pct": 2.74
+    },
+    {
+      "name": "Governance",
+      "y_pct": 46.13,
+      "h_pct": 19.51
+    },
+    {
+      "name": "Healthcare professionals",
+      "y_pct": 65.65,
+      "h_pct": 2.74
+    },
+    {
+      "name": "Healthcare professionals",
+      "y_pct": 68.39,
+      "h_pct": 5.29
+    },
+    {
+      "name": "Additional resources",
+      "y_pct": 73.67,
+      "h_pct": 22.76
+    }
+  ],
+  "6": [
+    {
+      "name": "Member education",
+      "y_pct": 9.8,
+      "h_pct": 15.23
+    },
+    {
+      "name": "Disclaimer",
+      "y_pct": 25.04,
+      "h_pct": 16.62
+    },
+    {
+      "name": "Governance",
+      "y_pct": 41.66,
+      "h_pct": 54.78
+    }
+  ],
+  "7": [
+    {
+      "name": "Accessing and using the Guidelines",
+      "y_pct": 85.14,
+      "h_pct": 11.29
+    }
+  ],
+  "8": [
+    {
+      "name": "Administration",
+      "y_pct": 9.27,
+      "h_pct": 13.05
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 22.32,
+      "h_pct": 15.92
+    },
+    {
+      "name": "The 5 Rights",
+      "y_pct": 38.24,
+      "h_pct": 36.1
+    },
+    {
+      "name": "Authority and availability",
+      "y_pct": 74.34,
+      "h_pct": 22.1
+    }
+  ],
+  "10": [
+    {
+      "name": "Governance",
+      "y_pct": 12.26,
+      "h_pct": 56.75
+    },
+    {
+      "name": "Notes",
+      "y_pct": 69.01,
+      "h_pct": 27.42
+    }
+  ],
+  "12": [
+    {
+      "name": "Notes",
+      "y_pct": 22.32,
+      "h_pct": 74.12
+    }
+  ],
+  "14": [
+    {
+      "name": "Notes",
+      "y_pct": 22.32,
+      "h_pct": 74.12
+    }
+  ],
+  "18": [
+    {
+      "name": "Equipment",
+      "y_pct": 14.59,
+      "h_pct": 25.13
+    },
+    {
+      "name": "Administration",
+      "y_pct": 39.72,
+      "h_pct": 56.72
+    }
+  ],
+  "20": [
+    {
+      "name": "Indications",
+      "y_pct": 22.32,
+      "h_pct": 12.47
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 34.79,
+      "h_pct": 10.25
+    },
+    {
+      "name": "Clinical significance",
+      "y_pct": 45.04,
+      "h_pct": 15.74
+    },
+    {
+      "name": "Management",
+      "y_pct": 60.77,
+      "h_pct": 35.67
+    }
+  ],
+  "21": [
+    {
+      "name": "Indications",
+      "y_pct": 15.12,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 25.62,
+      "h_pct": 20.17
+    },
+    {
+      "name": "Equipment",
+      "y_pct": 45.79,
+      "h_pct": 20.43
+    },
+    {
+      "name": "Administration",
+      "y_pct": 66.22,
+      "h_pct": 30.22
+    }
+  ],
+  "22": [
+    {
+      "name": "Insertion",
+      "y_pct": 14.04,
+      "h_pct": 8.22
+    },
+    {
+      "name": "Position",
+      "y_pct": 22.26,
+      "h_pct": 74.18
+    }
+  ],
+  "23": [
+    {
+      "name": "When to use an arterial tourniquet",
+      "y_pct": 15.12,
+      "h_pct": 32.34
+    },
+    {
+      "name": "When to use",
+      "y_pct": 15.12,
+      "h_pct": 32.34
+    },
+    {
+      "name": "Cautions",
+      "y_pct": 47.46,
+      "h_pct": 19.93
+    },
+    {
+      "name": "Administration",
+      "y_pct": 67.39,
+      "h_pct": 8.22
+    },
+    {
+      "name": "Position",
+      "y_pct": 75.61,
+      "h_pct": 20.83
+    }
+  ],
+  "26": [
+    {
+      "name": "Caution",
+      "y_pct": 29.52,
+      "h_pct": 19.41
+    },
+    {
+      "name": "Administration",
+      "y_pct": 48.93,
+      "h_pct": 47.51
+    }
+  ],
+  "28": [
+    {
+      "name": "Brand names",
+      "y_pct": 18.1,
+      "h_pct": 10.51
+    },
+    {
+      "name": "Indications",
+      "y_pct": 28.6,
+      "h_pct": 12.48
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 41.09,
+      "h_pct": 5.79
+    },
+    {
+      "name": "Action",
+      "y_pct": 46.88,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 57.38,
+      "h_pct": 10.51
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 67.89,
+      "h_pct": 13.24
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 81.13,
+      "h_pct": 15.31
+    }
+  ],
+  "29": [
+    {
+      "name": "Administration",
+      "y_pct": 14.08,
+      "h_pct": 2.41
+    },
+    {
+      "name": "Position",
+      "y_pct": 16.49,
+      "h_pct": 19.73
+    },
+    {
+      "name": "Prepare to administer adrenaline, IM",
+      "y_pct": 36.21,
+      "h_pct": 60.22
+    },
+    {
+      "name": "Prepare to administer",
+      "y_pct": 36.21,
+      "h_pct": 60.22
+    }
+  ],
+  "30": [
+    {
+      "name": "Action",
+      "y_pct": 11.83,
+      "h_pct": 84.61
+    }
+  ],
+  "31": [
+    {
+      "name": "Note",
+      "y_pct": 14.59,
+      "h_pct": 33.27
+    },
+    {
+      "name": "References",
+      "y_pct": 47.86,
+      "h_pct": 48.58
+    }
+  ],
+  "32": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.12,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Indications for use",
+      "y_pct": 20.92,
+      "h_pct": 12.73
+    },
+    {
+      "name": "Indications",
+      "y_pct": 20.92,
+      "h_pct": 12.73
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 33.65,
+      "h_pct": 14.71
+    },
+    {
+      "name": "Action",
+      "y_pct": 48.36,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 58.86,
+      "h_pct": 10.59
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 69.45,
+      "h_pct": 5.91
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 75.37,
+      "h_pct": 21.07
+    }
+  ],
+  "33": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 15.39
+    },
+    {
+      "name": "Prepare to administer",
+      "y_pct": 29.99,
+      "h_pct": 36.53
+    },
+    {
+      "name": "Note",
+      "y_pct": 66.52,
+      "h_pct": 29.92
+    }
+  ],
+  "34": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 12.63
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 36.64,
+      "h_pct": 5.93
+    },
+    {
+      "name": "Action",
+      "y_pct": 42.57,
+      "h_pct": 7.93
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 50.5,
+      "h_pct": 5.54
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 56.04,
+      "h_pct": 16.98
+    },
+    {
+      "name": "Administration",
+      "y_pct": 73.02,
+      "h_pct": 23.42
+    }
+  ],
+  "36": [
+    {
+      "name": "Use in sport",
+      "y_pct": 14.61,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Notes",
+      "y_pct": 23.48,
+      "h_pct": 72.95
+    }
+  ],
+  "37": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.13,
+      "h_pct": 5.91
+    },
+    {
+      "name": "Indications",
+      "y_pct": 21.05,
+      "h_pct": 5.61
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 26.66,
+      "h_pct": 19.93
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 46.59,
+      "h_pct": 10.25
+    },
+    {
+      "name": "Action",
+      "y_pct": 56.84,
+      "h_pct": 14.01
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 70.85,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 76.65,
+      "h_pct": 10.76
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 87.41,
+      "h_pct": 9.02
+    }
+  ],
+  "38": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 15.47
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 30.06,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Note",
+      "y_pct": 35.86,
+      "h_pct": 60.58
+    }
+  ],
+  "39": [
+    {
+      "name": "Brand names",
+      "y_pct": 18.1,
+      "h_pct": 5.93
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.03,
+      "h_pct": 5.62
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 29.64,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 35.44,
+      "h_pct": 15.45
+    },
+    {
+      "name": "Action",
+      "y_pct": 50.9,
+      "h_pct": 5.81
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 56.71,
+      "h_pct": 10.49
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 67.2,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 77.71,
+      "h_pct": 18.73
+    }
+  ],
+  "40": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 20.7
+    },
+    {
+      "name": "Note",
+      "y_pct": 35.29,
+      "h_pct": 61.15
+    }
+  ],
+  "41": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.12,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Indications",
+      "y_pct": 20.92,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 26.72,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 32.52,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Action",
+      "y_pct": 38.32,
+      "h_pct": 8.01
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 46.33,
+      "h_pct": 20.44
+    },
+    {
+      "name": "Administration",
+      "y_pct": 66.77,
+      "h_pct": 11.09
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 77.86,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Note",
+      "y_pct": 86.74,
+      "h_pct": 9.69
+    }
+  ],
+  "42": [
+    {
+      "name": "Discharge advice",
+      "y_pct": 7.35,
+      "h_pct": 89.09
+    }
+  ],
+  "43": [
+    {
+      "name": "Brand names",
+      "y_pct": 14.85,
+      "h_pct": 7.97
+    },
+    {
+      "name": "Indications",
+      "y_pct": 22.81,
+      "h_pct": 5.25
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 28.06,
+      "h_pct": 5.3
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 33.36,
+      "h_pct": 7.65
+    },
+    {
+      "name": "Action",
+      "y_pct": 41.02,
+      "h_pct": 7.75
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 48.77,
+      "h_pct": 10.37
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 59.15,
+      "h_pct": 10.44
+    },
+    {
+      "name": "Administration",
+      "y_pct": 69.58,
+      "h_pct": 12.58
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 82.17,
+      "h_pct": 5.22
+    },
+    {
+      "name": "Note",
+      "y_pct": 87.38,
+      "h_pct": 9.05
+    }
+  ],
+  "45": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 17.09
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 41.1,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Action",
+      "y_pct": 46.91,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 52.71,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 58.51,
+      "h_pct": 10.26
+    },
+    {
+      "name": "Administration",
+      "y_pct": 68.77,
+      "h_pct": 5.91
+    },
+    {
+      "name": "Administration",
+      "y_pct": 74.68,
+      "h_pct": 21.75
+    }
+  ],
+  "46": [
+    {
+      "name": "Prepare to administer",
+      "y_pct": 14.26,
+      "h_pct": 82.17
+    }
+  ],
+  "48": [
+    {
+      "name": "Note",
+      "y_pct": 14.59,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 20.39,
+      "h_pct": 7.88
+    },
+    {
+      "name": "Note",
+      "y_pct": 28.28,
+      "h_pct": 68.16
+    }
+  ],
+  "49": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.12,
+      "h_pct": 8.02
+    },
+    {
+      "name": "Indications",
+      "y_pct": 23.14,
+      "h_pct": 8.03
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 31.17,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Action",
+      "y_pct": 41.67,
+      "h_pct": 5.82
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 47.49,
+      "h_pct": 23.19
+    },
+    {
+      "name": "Administration",
+      "y_pct": 70.68,
+      "h_pct": 12.48
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 83.16,
+      "h_pct": 8.9
+    },
+    {
+      "name": "Note",
+      "y_pct": 92.06,
+      "h_pct": 4.38
+    }
+  ],
+  "51": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.12,
+      "h_pct": 8.02
+    },
+    {
+      "name": "Indications",
+      "y_pct": 23.14,
+      "h_pct": 8.03
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 31.17,
+      "h_pct": 17.45
+    },
+    {
+      "name": "Action",
+      "y_pct": 48.62,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 54.42,
+      "h_pct": 12.99
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 67.4,
+      "h_pct": 15.22
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 82.62,
+      "h_pct": 8.01
+    },
+    {
+      "name": "Administration",
+      "y_pct": 90.63,
+      "h_pct": 5.8
+    }
+  ],
+  "53": [
+    {
+      "name": "Use in sport",
+      "y_pct": 57.27,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Note",
+      "y_pct": 63.07,
+      "h_pct": 33.37
+    }
+  ],
+  "55": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 11.83
+    },
+    {
+      "name": "Indications",
+      "y_pct": 26.96,
+      "h_pct": 10.41
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 37.37,
+      "h_pct": 12.74
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 50.11,
+      "h_pct": 10.25
+    },
+    {
+      "name": "Action",
+      "y_pct": 60.36,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 66.16,
+      "h_pct": 8.03
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 74.19,
+      "h_pct": 11.73
+    },
+    {
+      "name": "Administration",
+      "y_pct": 85.92,
+      "h_pct": 7.92
+    },
+    {
+      "name": "Note",
+      "y_pct": 93.84,
+      "h_pct": 2.6
+    }
+  ],
+  "56": [
+    {
+      "name": "Discharge advice",
+      "y_pct": 10.43,
+      "h_pct": 86.01
+    }
+  ],
+  "57": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 9.67
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 33.68,
+      "h_pct": 5.79
+    },
+    {
+      "name": "Action",
+      "y_pct": 39.46,
+      "h_pct": 2.65
+    },
+    {
+      "name": "Action",
+      "y_pct": 42.11,
+      "h_pct": 5.38
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 47.49,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 53.29,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 59.09,
+      "h_pct": 5.93
+    },
+    {
+      "name": "Administration",
+      "y_pct": 65.02,
+      "h_pct": 20.1
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 85.12,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Note",
+      "y_pct": 90.92,
+      "h_pct": 5.52
+    }
+  ],
+  "59": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 5.91
+    },
+    {
+      "name": "Indications",
+      "y_pct": 21.05,
+      "h_pct": 12.63
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 33.68,
+      "h_pct": 5.79
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 39.46,
+      "h_pct": 10.26
+    },
+    {
+      "name": "Action",
+      "y_pct": 49.73,
+      "h_pct": 2.65
+    },
+    {
+      "name": "Action",
+      "y_pct": 52.38,
+      "h_pct": 5.37
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 57.75,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 63.55,
+      "h_pct": 14.01
+    },
+    {
+      "name": "Administration",
+      "y_pct": 77.56,
+      "h_pct": 18.87
+    }
+  ],
+  "61": [
+    {
+      "name": "Use in sport",
+      "y_pct": 14.59,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Note",
+      "y_pct": 20.39,
+      "h_pct": 76.04
+    }
+  ],
+  "62": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 5.6
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 29.62,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 40.12,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Action",
+      "y_pct": 45.92,
+      "h_pct": 10.51
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 56.42,
+      "h_pct": 10.51
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 66.93,
+      "h_pct": 11.73
+    },
+    {
+      "name": "Administration",
+      "y_pct": 78.66,
+      "h_pct": 17.78
+    }
+  ],
+  "64": [
+    {
+      "name": "Post-administration actions",
+      "y_pct": 44.34,
+      "h_pct": 8.03
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 52.36,
+      "h_pct": 5.79
+    },
+    {
+      "name": "Note",
+      "y_pct": 58.15,
+      "h_pct": 12.49
+    },
+    {
+      "name": "Reference",
+      "y_pct": 70.64,
+      "h_pct": 25.8
+    }
+  ],
+  "65": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.12,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Indications",
+      "y_pct": 25.62,
+      "h_pct": 8.03
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 33.65,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 39.45,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Action",
+      "y_pct": 45.25,
+      "h_pct": 8.03
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 53.28,
+      "h_pct": 25.97
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 79.24,
+      "h_pct": 17.19
+    }
+  ],
+  "66": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 74.42
+    },
+    {
+      "name": "Post-administration actions",
+      "y_pct": 89.01,
+      "h_pct": 7.43
+    }
+  ],
+  "67": [
+    {
+      "name": "Use in sport",
+      "y_pct": 7.36,
+      "h_pct": 89.07
+    }
+  ],
+  "68": [
+    {
+      "name": "Note",
+      "y_pct": 14.59,
+      "h_pct": 33.04
+    },
+    {
+      "name": "Reference",
+      "y_pct": 47.63,
+      "h_pct": 48.81
+    }
+  ],
+  "69": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 5.6
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 29.62,
+      "h_pct": 29.84
+    },
+    {
+      "name": "Action",
+      "y_pct": 59.46,
+      "h_pct": 10.51
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 69.97,
+      "h_pct": 15.21
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 85.17,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 90.98,
+      "h_pct": 5.46
+    }
+  ],
+  "70": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 26.61
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 41.2,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Note",
+      "y_pct": 50.08,
+      "h_pct": 34.55
+    },
+    {
+      "name": "Reference",
+      "y_pct": 84.63,
+      "h_pct": 11.81
+    }
+  ],
+  "71": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 5.6
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 29.62,
+      "h_pct": 10.25
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 39.86,
+      "h_pct": 15.48
+    },
+    {
+      "name": "Action",
+      "y_pct": 55.34,
+      "h_pct": 5.79
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 61.13,
+      "h_pct": 10.51
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 71.63,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 77.43,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Administration",
+      "y_pct": 83.23,
+      "h_pct": 13.2
+    }
+  ],
+  "72": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 41.39
+    },
+    {
+      "name": "Note",
+      "y_pct": 55.98,
+      "h_pct": 40.45
+    }
+  ],
+  "73": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 10.41
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 34.42,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Action",
+      "y_pct": 40.22,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 46.02,
+      "h_pct": 5.79
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 51.81,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 57.61,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Administration",
+      "y_pct": 63.41,
+      "h_pct": 33.03
+    }
+  ],
+  "75": [
+    {
+      "name": "Use in sport",
+      "y_pct": 39.69,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Note",
+      "y_pct": 48.57,
+      "h_pct": 28.49
+    },
+    {
+      "name": "Post-administration actions",
+      "y_pct": 77.06,
+      "h_pct": 19.37
+    }
+  ],
+  "76": [
+    {
+      "name": "Reference",
+      "y_pct": 10.26,
+      "h_pct": 86.18
+    }
+  ],
+  "77": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.12,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Indications",
+      "y_pct": 20.92,
+      "h_pct": 8.03
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 28.95,
+      "h_pct": 12.73
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 41.67,
+      "h_pct": 10.26
+    },
+    {
+      "name": "Action",
+      "y_pct": 51.94,
+      "h_pct": 5.54
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 57.48,
+      "h_pct": 8.01
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 65.49,
+      "h_pct": 13.61
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 79.1,
+      "h_pct": 17.34
+    }
+  ],
+  "78": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 35.59
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 50.18,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Note",
+      "y_pct": 59.06,
+      "h_pct": 5.61
+    },
+    {
+      "name": "Discharge advice",
+      "y_pct": 64.68,
+      "h_pct": 31.76
+    }
+  ],
+  "79": [
+    {
+      "name": "Brand name",
+      "y_pct": 15.13,
+      "h_pct": 5.91
+    },
+    {
+      "name": "Indications for use",
+      "y_pct": 21.05,
+      "h_pct": 5.61
+    },
+    {
+      "name": "Indications",
+      "y_pct": 21.05,
+      "h_pct": 5.61
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 26.66,
+      "h_pct": 5.93
+    },
+    {
+      "name": "Action",
+      "y_pct": 32.59,
+      "h_pct": 5.61
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 38.21,
+      "h_pct": 14.5
+    },
+    {
+      "name": "Medication route",
+      "y_pct": 52.71,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Administration",
+      "y_pct": 58.51,
+      "h_pct": 14.11
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 72.62,
+      "h_pct": 23.82
+    }
+  ],
+  "80": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 5.91
+    },
+    {
+      "name": "Action",
+      "y_pct": 21.05,
+      "h_pct": 7.93
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 28.97,
+      "h_pct": 10.5
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 39.48,
+      "h_pct": 11.73
+    },
+    {
+      "name": "Administration",
+      "y_pct": 51.21,
+      "h_pct": 31.46
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 82.66,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Note",
+      "y_pct": 88.47,
+      "h_pct": 7.97
+    }
+  ],
+  "82": [
+    {
+      "name": "Brand names",
+      "y_pct": 15.13,
+      "h_pct": 8.88
+    },
+    {
+      "name": "Indications",
+      "y_pct": 24.01,
+      "h_pct": 7.84
+    },
+    {
+      "name": "Contraindications",
+      "y_pct": 31.85,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Precautions",
+      "y_pct": 37.65,
+      "h_pct": 12.49
+    },
+    {
+      "name": "Action",
+      "y_pct": 50.14,
+      "h_pct": 8.02
+    },
+    {
+      "name": "Side effects",
+      "y_pct": 58.16,
+      "h_pct": 10.51
+    },
+    {
+      "name": "Presentation",
+      "y_pct": 68.67,
+      "h_pct": 14.2
+    },
+    {
+      "name": "Dose",
+      "y_pct": 82.87,
+      "h_pct": 13.57
+    }
+  ],
+  "83": [
+    {
+      "name": "Administration",
+      "y_pct": 14.59,
+      "h_pct": 18.97
+    },
+    {
+      "name": "Use in sport",
+      "y_pct": 33.56,
+      "h_pct": 5.8
+    },
+    {
+      "name": "Note",
+      "y_pct": 39.36,
+      "h_pct": 57.07
+    }
+  ]
+}

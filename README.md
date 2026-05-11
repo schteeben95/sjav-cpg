@@ -264,9 +264,22 @@ Every `pdfPg` and `printedPg` value in the `MEDS` data object, every `data-pdf` 
 - Salbutamol inhaler — pp. 71 – 72
 - Salbutamol nebuliser — pp. 73 – 74
 
-### Highlight regions — approximate
+### Highlight regions — measured from the source
 
-The crimson rectangle on the source-sheet image marks the area of the page that contains the cited content. For most medications it spans the full content area of the page (y=6%, h=92%). For protocol sub-sections (e.g. "Position the patient" within Adrenaline, on PDF p-29) the region is roughly tuned to cover that sub-section — these are visual approximations, not pixel-perfect bounding boxes. Future work: extract per-section bounding boxes via PDF text extraction.
+The crimson rectangle on the source-sheet image marks the cited region with **measured precision**. Coordinates were extracted from `pdftotext -bbox` output for the entire 84-page PDF and parsed by `build_sections.py` into `sections.json`, which maps each PDF page to its section headings (Brand names, Indications, Contraindications, Action, etc.) with `y_pct` and `h_pct` boundaries.
+
+The script identifies headings by exact text match (case-sensitive) and computes each section's height as the distance to the next heading or the page bottom. The values are then applied to:
+
+- `data-y` / `data-h` attributes on every source-pill in the emergency views (e.g. the "Position the patient" pill on Anaphylaxis highlights y=16.5%, h=19.7% — exactly the Position section on PDF p-29).
+- The `MED_REGIONS` JS object, which sets the highlight for medication detail views to y=12, h=84 — the monograph body, skipping the page header / footer chrome.
+
+To regenerate after a PDF edition update:
+
+```bash
+pdftotext -bbox "Event Health Services Clinical Protocols Sept 2022 (WIN-EHS-001).pdf" bbox.html
+python3 build_sections.py        # writes sections.json
+# then update MED_REGIONS / source-pill data-y/data-h from the new values
+```
 
 ### Known imperfections
 

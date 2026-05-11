@@ -6,3 +6,6 @@ node_modules/
 *.swo
 .env
 .env.local
+# Derived from the source PDF via pdftotext -bbox; regenerate with:
+#   pdftotext -bbox "Event Health Services Clinical Protocols Sept 2022 (WIN-EHS-001).pdf" bbox.html
+bbox.html
