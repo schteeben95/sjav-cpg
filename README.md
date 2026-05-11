@@ -200,43 +200,79 @@ Per-medication `{ y: %, h: % }` for the highlight rectangle on the rendered PDF 
 
 The TOC's stated page numbers diverge from the actual printed page numbers in the document by 1–15 pages depending on the section. The data model uses **`printedPg`** (the number visible at the top of the PDF page) as the citation, and **`pdfPg`** (the 1-based PDF page index) to locate the matching `pages/p-XX.png`.
 
+The full verified map (every PDF page → printed page header) was built by reading each rendered image directly. The Medications section uses a stable offset of `pdfPg = printedPg + 9`; the Procedures section uses `pdfPg = printedPg + 7`. The Procedures and Medications sections both restart their printed numbering (printed "10" appears twice — once for Intramuscular injection on PDF p-17, once differently in the matrix — and "19" appears twice, for Wound packing and Adrenaline). The source-sheet uses `pdfPg` to load the right image, so the duplicate printed numbers resolve correctly.
+
 | Item | TOC says | Actual printed | PDF page |
 |------|----------|----------------|----------|
-| Adrenaline | p. 19 | p. 19 | 27 |
-| Aspirin | p. 31 | p. 34 | 42 |
+| Intramuscular injection | p. 10 | p. 10 | 17 |
+| Splinting traction | p. 12 | p. 13 | 20 |
+| iGel | p. 13 | p. 14 | 21 |
+| Arterial tourniquet | p. 15 | p. 16 | 23 |
+| Wound packing | p. 17 | p. 19 | 26 |
+| Adrenaline | p. 19 | p. 19 | 28 |
+| Aluminium sulphate | p. 24 | p. 25 | 34 |
+| Antacid | p. 26 | p. 28 | 37 |
+| Antihistamines | p. 28 | p. 30 | 39 |
+| Aspirin | p. 31 | p. 34 | 43 |
+| Glucagon | p. 32 | p. 36 | 45 |
+| Glucose | p. 35 | p. 40 | 49 |
 | GTN | p. 36 | p. 42 | 51 |
+| Ibuprofen | p. 38 | p. 46 | 55 |
+| Ipratropium inhaler | p. 39 | p. 48 | 57 |
 | Methoxyflurane | p. 42 | p. 53 | 62 |
+| Naloxone | p. 44 | p. 56 | 65 |
+| Nitrous oxide (Entonox) | p. 47 | p. 60 | 69 |
+| Ondansetron | p. 49 | p. 62 | 71 |
+| Oxygen | p. 51 | p. 64 | 73 |
 | Paracetamol | p. 53 | p. 68 | 77 |
+| Petroleum jelly | p. 55 | p. 70 | 79 |
+| Salbutamol inhaler | p. 56 | p. 71 | 80 |
+| Salbutamol nebuliser | p. 57 | p. 73 | 82 |
 
 ## Accuracy and verification
 
 The clinical content is transcribed from the source PDF and was checked against the rendered page images during development. **It has not yet been clinically reviewed.** Before any field use, every monograph must be reviewed by a SJAA-credentialled clinician.
 
-### Verified end-to-end (matches the source PDF page-by-page)
+### Page citations — fully verified (2026-05-11)
 
-- Front matter — title, edition, governance, member roles
-- Approval matrix — every R / A / G cell against pp. 6, 8, 9, 10
+Every `pdfPg` and `printedPg` value in the `MEDS` data object, every `data-pdf` / `data-pg` attribute on source-pill links, and every "p. XX" reference in the browse index and search overlay has been verified against the corresponding rendered page image. The full PDF (84 pages) was mapped page-by-page during this verification pass. See the [Page ↔ PDF mapping](#page--pdf-mapping) table.
+
+### Clinical content — verified end-to-end
+
+- Front matter — title, edition, governance, member roles (pp. 1–3)
 - Five Rights (p. 4)
-- Arterial tourniquet — all 11 steps, cautions, indications (pp. 16–18)
-- Adrenaline (Epinephrine) — auto-injector & ampoule (pp. 19–22)
-- Methoxyflurane — full monograph (pp. 53–54)
-- Paracetamol — full monograph (pp. 68–69)
-- Antacid (Mylanta) — full monograph (pp. 28–29)
-- Antihistamines (Cetirizine, Fexofenadine, Loratadine) — full monograph (pp. 30–31)
-- Aluminium sulphate (Stingose™) — pp. 25–27
-- Artificial tears (Refresh®) — pp. 32–33
-- Aspirin (Disprin) — pp. 34–35
-- Glyceryl Trinitrate (GTN) — p. 42
+- Approval matrix — every R / A / G cell against pp. 6 – 10
+- Arterial tourniquet — all 11 steps, cautions, indications (pp. 16 – 18)
+- Adrenaline (Epinephrine) — auto-injector & ampoule (pp. 19 – 22)
+- Aluminium sulphate (Stingose™) — pp. 25 – 27
+- Antacid (Mylanta) — pp. 28 – 29
+- Antihistamines (Cetirizine, Fexofenadine, Loratadine) — pp. 30 – 31
+- Artificial tears (Refresh®) — pp. 32 – 33
+- Aspirin (Disprin) — pp. 34 – 35
+- Glucagon hydrochloride — pp. 36 – 39
+- Glucose — pp. 40 – 41
+- Glyceryl Trinitrate (GTN) — pp. 42 – 45
+- Ibuprofen — pp. 46 – 47
+- Ipratropium bromide (inhaler & nebuliser) — pp. 48 – 52
+- Methoxyflurane — pp. 53 – 55
+- Naloxone — pp. 56 – 59
+- Nitrous oxide (Entonox) — pp. 60 – 61
+- Ondansetron — pp. 62 – 63
+- Oxygen — pp. 64 – 67
+- Paracetamol — pp. 68 – 69
+- Petroleum jelly (Vaseline) — p. 70
+- Salbutamol inhaler — pp. 71 – 72
+- Salbutamol nebuliser — pp. 73 – 74
 
-### Drafted from partial reads (likely accurate but not yet end-to-end verified)
+### Highlight regions — approximate
 
-- Ibuprofen, Salbutamol, Naloxone, Entonox, Ipratropium, Petroleum jelly, Glucose, Glucagon, Ondansetron, Oxygen monographs
+The crimson rectangle on the source-sheet image marks the area of the page that contains the cited content. For most medications it spans the full content area of the page (y=6%, h=92%). For protocol sub-sections (e.g. "Position the patient" within Adrenaline, on PDF p-29) the region is roughly tuned to cover that sub-section — these are visual approximations, not pixel-perfect bounding boxes. Future work: extract per-section bounding boxes via PDF text extraction.
 
 ### Known imperfections
 
-- Some page citations in the index may be off by 1–2 pages where I haven't read the surrounding pages (e.g. Naloxone, Glucagon, Entonox).
-- TOC page numbers in `WIN-EHS-001` are unreliable; this app uses the printed page header numbers as the source of truth.
-- Several medications (Methoxyflurane administration, Ondansetron administration) are paraphrased rather than verbatim — to fit the field-tool format. Source pills always link back to the full text.
+- TOC page numbers in `WIN-EHS-001` diverge from actual printed pages by 1–15 pages. This app uses the printed page-header numbers as the source of truth, not the TOC.
+- Several monograph entries (e.g. Methoxyflurane administration, Ondansetron administration) are paraphrased rather than verbatim to fit the field-tool format. The Source pill on each medication always links back to the full original text.
+- Clinical content has not been formally reviewed by SJAA's Clinical Governance Committee.
 
 ## Productionisation path
 
@@ -277,7 +313,7 @@ This single-file HTML is a clickable design prototype. Recommended path to a shi
 |------|--------|
 | Triage home | ✅ Working |
 | Six emergency views | ✅ Working with verified source citations |
-| Medication detail view (19 meds) | ✅ Working — 7 monographs verified end-to-end, 12 drafted from partial reads |
+| Medication detail view (19 meds) | ✅ Working — all 19 monographs page-cited and verified against the rendered source page |
 | Role picker (FA · FR · AR) | ✅ Working with `localStorage` persistence |
 | Source PDF viewer | ✅ Working with region highlights |
 | Search (⌘K) | ✅ Working |
