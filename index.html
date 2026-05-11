@@ -1173,11 +1173,24 @@
     font-size: 9.5px;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: var(--crimson-deep);
     font-weight: 700;
-    background: var(--crimson-tint);
     padding: 3px 7px;
     border-radius: 4px;
+    color: var(--ink-2);
+    background: var(--paper-warm);
+  }
+  .search-modal .res .tag.tag-emergency {
+    color: var(--crimson-deep);
+    background: var(--crimson-tint);
+  }
+  .search-modal .res .tag.tag-medication {
+    color: oklch(38% 0.10 72);
+    background: var(--amber-tint);
+  }
+  .search-modal .res .tag.tag-procedure {
+    color: var(--ink-2);
+    background: var(--paper-warm);
+    box-shadow: inset 0 0 0 1px var(--rule);
   }
   .search-modal .res .nm {
     font-family: var(--serif);
@@ -1232,27 +1245,27 @@
       <kbd>esc</kbd>
     </div>
     <div class="results" id="searchResults">
-      <a class="res" data-go="anaphylaxis"><span class="tag">Emergency</span><span><span class="nm">Anaphylaxis · <em>severe allergic reaction</em></span></span><span class="pg">p.19</span></a>
-      <a class="res" data-go="bleed"><span class="tag">Emergency</span><span><span class="nm">Severe bleed · <em>tourniquet, packing</em></span></span><span class="pg">p.16</span></a>
-      <a class="res" data-go="asthma"><span class="tag">Emergency</span><span><span class="nm">Asthma · <em>wheeze, salbutamol</em></span></span><span class="pg">p.71</span></a>
-      <a class="res" data-go="cardiac"><span class="tag">Emergency</span><span><span class="nm">Chest pain · <em>aspirin, GTN</em></span></span><span class="pg">p.34</span></a>
-      <a class="res" data-go="diabetic"><span class="tag">Emergency</span><span><span class="nm">Diabetic · <em>glucose, glucagon</em></span></span><span class="pg">p.40</span></a>
-      <a class="res" data-go="opioid"><span class="tag">Emergency</span><span><span class="nm">Opioid overdose · <em>naloxone</em></span></span><span class="pg">p.56</span></a>
-      <a class="res" data-go="med:adrenaline"><span class="tag">Medication</span><span><span class="nm">Adrenaline <em>(EpiPen, AnaPen)</em></span></span><span class="pg">p.19</span></a>
-      <a class="res" data-go="med:methoxyflurane"><span class="tag">Medication</span><span><span class="nm">Methoxyflurane <em>(Penthrox®)</em></span></span><span class="pg">p.53</span></a>
-      <a class="res" data-go="med:paracetamol"><span class="tag">Medication</span><span><span class="nm">Paracetamol <em>(Panadol)</em></span></span><span class="pg">p.68</span></a>
-      <a class="res" data-go="med:aspirin"><span class="tag">Medication</span><span><span class="nm">Aspirin <em>(Disprin)</em></span></span><span class="pg">p.34</span></a>
-      <a class="res" data-go="med:ibuprofen"><span class="tag">Medication</span><span><span class="nm">Ibuprofen</span></span><span class="pg">p.46</span></a>
-      <a class="res" data-go="med:gtn"><span class="tag">Medication</span><span><span class="nm">Glyceryl Trinitrate <em>(GTN)</em></span></span><span class="pg">p.42</span></a>
-      <a class="res" data-go="med:antacid"><span class="tag">Medication</span><span><span class="nm">Antacid <em>(Mylanta)</em></span></span><span class="pg">p.28</span></a>
-      <a class="res" data-go="med:antihistamines"><span class="tag">Medication</span><span><span class="nm">Antihistamines <em>(Cetirizine, Telfast, Zyrtec)</em></span></span><span class="pg">p.30</span></a>
-      <a class="res" data-go="med:stingose"><span class="tag">Medication</span><span><span class="nm">Aluminium sulphate <em>(Stingose™)</em></span></span><span class="pg">p.25</span></a>
-      <a class="res" data-go="med:tears"><span class="tag">Medication</span><span><span class="nm">Artificial tears <em>(Refresh®)</em></span></span><span class="pg">p.32</span></a>
-      <a class="res" data-go="med:oxygen"><span class="tag">Medication</span><span><span class="nm">Oxygen</span></span><span class="pg">p.64</span></a>
-      <a class="res" data-go="med:ondansetron"><span class="tag">Medication</span><span><span class="nm">Ondansetron <em>(anti-emetic)</em></span></span><span class="pg">p.62</span></a>
-      <a class="res" data-go="bleed"><span class="tag">Procedure</span><span><span class="nm">Arterial tourniquet</span></span><span class="pg">p.16</span></a>
-      <a class="res" data-go="bleed"><span class="tag">Procedure</span><span><span class="nm">Wound packing · <em>haemostatic dressing</em></span></span><span class="pg">p.19</span></a>
-      <a class="res" data-go="anaphylaxis"><span class="tag">Procedure</span><span><span class="nm">Intramuscular injection · <em>IM</em></span></span><span class="pg">p.10</span></a>
+      <a class="res" data-go="anaphylaxis"><span class="tag tag-emergency">Emergency</span><span><span class="nm">Anaphylaxis · <em>severe allergic reaction</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="bleed"><span class="tag tag-emergency">Emergency</span><span><span class="nm">Severe bleed · <em>tourniquet, packing</em></span></span><span class="pg">p.16</span></a>
+      <a class="res" data-go="asthma"><span class="tag tag-emergency">Emergency</span><span><span class="nm">Asthma · <em>wheeze, salbutamol</em></span></span><span class="pg">p.71</span></a>
+      <a class="res" data-go="cardiac"><span class="tag tag-emergency">Emergency</span><span><span class="nm">Chest pain · <em>aspirin, GTN</em></span></span><span class="pg">p.34</span></a>
+      <a class="res" data-go="diabetic"><span class="tag tag-emergency">Emergency</span><span><span class="nm">Diabetic · <em>glucose, glucagon</em></span></span><span class="pg">p.40</span></a>
+      <a class="res" data-go="opioid"><span class="tag tag-emergency">Emergency</span><span><span class="nm">Opioid overdose · <em>naloxone</em></span></span><span class="pg">p.56</span></a>
+      <a class="res" data-go="med:adrenaline"><span class="tag tag-medication">Medication</span><span><span class="nm">Adrenaline <em>(EpiPen, AnaPen)</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="med:methoxyflurane"><span class="tag tag-medication">Medication</span><span><span class="nm">Methoxyflurane <em>(Penthrox®)</em></span></span><span class="pg">p.53</span></a>
+      <a class="res" data-go="med:paracetamol"><span class="tag tag-medication">Medication</span><span><span class="nm">Paracetamol <em>(Panadol)</em></span></span><span class="pg">p.68</span></a>
+      <a class="res" data-go="med:aspirin"><span class="tag tag-medication">Medication</span><span><span class="nm">Aspirin <em>(Disprin)</em></span></span><span class="pg">p.34</span></a>
+      <a class="res" data-go="med:ibuprofen"><span class="tag tag-medication">Medication</span><span><span class="nm">Ibuprofen</span></span><span class="pg">p.46</span></a>
+      <a class="res" data-go="med:gtn"><span class="tag tag-medication">Medication</span><span><span class="nm">Glyceryl Trinitrate <em>(GTN)</em></span></span><span class="pg">p.42</span></a>
+      <a class="res" data-go="med:antacid"><span class="tag tag-medication">Medication</span><span><span class="nm">Antacid <em>(Mylanta)</em></span></span><span class="pg">p.28</span></a>
+      <a class="res" data-go="med:antihistamines"><span class="tag tag-medication">Medication</span><span><span class="nm">Antihistamines <em>(Cetirizine, Telfast, Zyrtec)</em></span></span><span class="pg">p.30</span></a>
+      <a class="res" data-go="med:stingose"><span class="tag tag-medication">Medication</span><span><span class="nm">Aluminium sulphate <em>(Stingose™)</em></span></span><span class="pg">p.25</span></a>
+      <a class="res" data-go="med:tears"><span class="tag tag-medication">Medication</span><span><span class="nm">Artificial tears <em>(Refresh®)</em></span></span><span class="pg">p.32</span></a>
+      <a class="res" data-go="med:oxygen"><span class="tag tag-medication">Medication</span><span><span class="nm">Oxygen</span></span><span class="pg">p.64</span></a>
+      <a class="res" data-go="med:ondansetron"><span class="tag tag-medication">Medication</span><span><span class="nm">Ondansetron <em>(anti-emetic)</em></span></span><span class="pg">p.62</span></a>
+      <a class="res" data-go="bleed"><span class="tag tag-procedure">Procedure</span><span><span class="nm">Arterial tourniquet</span></span><span class="pg">p.16</span></a>
+      <a class="res" data-go="bleed"><span class="tag tag-procedure">Procedure</span><span><span class="nm">Wound packing · <em>haemostatic dressing</em></span></span><span class="pg">p.19</span></a>
+      <a class="res" data-go="anaphylaxis"><span class="tag tag-procedure">Procedure</span><span><span class="nm">Intramuscular injection · <em>IM</em></span></span><span class="pg">p.10</span></a>
     </div>
   </div>
 </div>
@@ -1702,25 +1715,25 @@
     </div>
 
     <div class="index" id="browseIndex">
-      <a class="seg" data-go="med:adrenaline"><span class="letter">A</span><span><span class="name">Adrenaline <em>(Epinephrine)</em></span><div class="meta"><span class="rag rag-g"></span>Auto-injector approved · ampoule N · nebuliser N · p. 19</div></span></a>
-      <a class="seg" data-go="med:stingose"><span class="letter">A</span><span><span class="name">Aluminium sulphate <em>(Stingose™)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 25</div></span></a>
-      <a class="seg" data-go="med:antacid"><span class="letter">A</span><span><span class="name">Antacid <em>(Mylanta)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 28</div></span></a>
-      <a class="seg" data-go="med:antihistamines"><span class="letter">A</span><span><span class="name">Antihistamines</span><div class="meta"><span class="rag rag-g"></span>Cetirizine · Fexofenadine · Loratadine · p. 30</div></span></a>
-      <a class="seg" data-go="med:tears"><span class="letter">A</span><span><span class="name">Artificial tears <em>(Refresh®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 32</div></span></a>
-      <a class="seg" data-go="med:aspirin"><span class="letter">A</span><span><span class="name">Aspirin <em>(Disprin)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 34</div></span></a>
-      <a class="seg" data-go="med:glucagon"><span class="letter">G</span><span><span class="name">Glucagon hydrochloride</span><div class="meta"><span class="rag rag-r"></span>Advanced Responder only · p. 36</div></span></a>
-      <a class="seg" data-go="med:glucose"><span class="letter">G</span><span><span class="name">Glucose <em>tablets / gel</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 40</div></span></a>
-      <a class="seg" data-go="med:gtn"><span class="letter">G</span><span><span class="name">Glyceryl Trinitrate <em>(GTN)</em></span><div class="meta"><span class="rag rag-a"></span>Y² — only with patient&rsquo;s prescription · p. 42</div></span></a>
-      <a class="seg" data-go="med:ibuprofen"><span class="letter">I</span><span><span class="name">Ibuprofen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 46</div></span></a>
-      <a class="seg" data-go="med:ipratropium"><span class="letter">I</span><span><span class="name">Ipratropium bromide</span><div class="meta"><span class="rag rag-r"></span>Inhaler &amp; nebuliser — Advanced only · p. 48</div></span></a>
-      <a class="seg" data-go="med:methoxyflurane"><span class="letter">M</span><span><span class="name">Methoxyflurane <em>(Penthrox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 53</div></span></a>
-      <a class="seg" data-go="med:naloxone"><span class="letter">N</span><span><span class="name">Naloxone <em>— intranasal / IM</em></span><div class="meta"><span class="rag rag-g"></span>IN approved; IM Advanced only · p. 56</div></span></a>
-      <a class="seg" data-go="med:entonox"><span class="letter">N</span><span><span class="name">Nitrous oxide <em>(Entonox®)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 60</div></span></a>
-      <a class="seg" data-go="med:ondansetron"><span class="letter">O</span><span><span class="name">Ondansetron <em>(anti-emetic)</em></span><div class="meta"><span class="rag rag-r"></span>Advanced Responder only · p. 62</div></span></a>
-      <a class="seg" data-go="med:oxygen"><span class="letter">O</span><span><span class="name">Oxygen</span><div class="meta"><span class="rag rag-g"></span>Approved · p. 64</div></span></a>
-      <a class="seg" data-go="med:paracetamol"><span class="letter">P</span><span><span class="name">Paracetamol <em>(Panadol)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 68</div></span></a>
-      <a class="seg" data-go="med:vaseline"><span class="letter">P</span><span><span class="name">Petroleum jelly <em>(Vaseline)</em></span><div class="meta"><span class="rag rag-g"></span>Approved · p. 70</div></span></a>
-      <a class="seg" data-go="med:salbutamol"><span class="letter">S</span><span><span class="name">Salbutamol <em>— inhaler / nebuliser</em></span><div class="meta"><span class="rag rag-g"></span>Inhaler approved; nebuliser Advanced only · p. 71</div></span></a>
+      <a class="seg" data-go="med:adrenaline" data-key="adrenaline" data-pg="19"><span class="letter">A</span><span><span class="name">Adrenaline <em>(Epinephrine)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:stingose" data-key="stingose" data-pg="25"><span class="letter">A</span><span><span class="name">Aluminium sulphate <em>(Stingose™)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:antacid" data-key="antacid" data-pg="28"><span class="letter">A</span><span><span class="name">Antacid <em>(Mylanta)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:antihistamines" data-key="antihistamines" data-pg="30"><span class="letter">A</span><span><span class="name">Antihistamines</span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:tears" data-key="tears" data-pg="32"><span class="letter">A</span><span><span class="name">Artificial tears <em>(Refresh®)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:aspirin" data-key="aspirin" data-pg="34"><span class="letter">A</span><span><span class="name">Aspirin <em>(Disprin)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:glucagon" data-key="glucagon" data-pg="36"><span class="letter">G</span><span><span class="name">Glucagon hydrochloride</span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:glucose" data-key="glucose" data-pg="40"><span class="letter">G</span><span><span class="name">Glucose <em>tablets / gel</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:gtn" data-key="gtn" data-pg="42"><span class="letter">G</span><span><span class="name">Glyceryl Trinitrate <em>(GTN)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:ibuprofen" data-key="ibuprofen" data-pg="46"><span class="letter">I</span><span><span class="name">Ibuprofen</span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:ipratropium" data-key="ipratropium" data-pg="48"><span class="letter">I</span><span><span class="name">Ipratropium bromide</span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:methoxyflurane" data-key="methoxyflurane" data-pg="53"><span class="letter">M</span><span><span class="name">Methoxyflurane <em>(Penthrox®)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:naloxone" data-key="naloxone" data-pg="56"><span class="letter">N</span><span><span class="name">Naloxone <em>— intranasal / IM</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:entonox" data-key="entonox" data-pg="60"><span class="letter">N</span><span><span class="name">Nitrous oxide <em>(Entonox®)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:ondansetron" data-key="ondansetron" data-pg="62"><span class="letter">O</span><span><span class="name">Ondansetron <em>(anti-emetic)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:oxygen" data-key="oxygen" data-pg="64"><span class="letter">O</span><span><span class="name">Oxygen</span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:paracetamol" data-key="paracetamol" data-pg="68"><span class="letter">P</span><span><span class="name">Paracetamol <em>(Panadol)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:vaseline" data-key="vaseline" data-pg="70"><span class="letter">P</span><span><span class="name">Petroleum jelly <em>(Vaseline)</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
+      <a class="seg" data-go="med:salbutamol" data-key="salbutamol" data-pg="71"><span class="letter">S</span><span><span class="name">Salbutamol <em>— inhaler / nebuliser</em></span><div class="meta"><span class="rag"></span><span class="rag-text"></span></div></span></a>
       <a class="seg" data-go="bleed"><span class="letter">·</span><span><span class="name">Arterial tourniquet</span><div class="meta">Procedure · p. 16</div></span></a>
       <a class="seg" data-go="bleed"><span class="letter">·</span><span><span class="name">Wound packing</span><div class="meta">Procedure · p. 19</div></span></a>
       <a class="seg" data-go="anaphylaxis"><span class="letter">·</span><span><span class="name">Intramuscular injection</span><div class="meta">Procedure · p. 10</div></span></a>
@@ -1887,6 +1900,42 @@
     cond: 'With conditions',
     no: 'Not approved'
   };
+
+  // Concise per-role notes shown in the A–Z index. Falls back to the
+  // VERDICTS note if a key is missing here.
+  const BROWSE_NOTES = {
+    adrenaline:    { fa: 'Auto-injector under supervision · ampoule N · nebuliser N',
+                     fr: 'Auto-injector approved · ampoule N · nebuliser N',
+                     ar: 'All forms — auto-injector, ampoule, nebuliser' },
+    stingose:      { fa: 'Approved', fr: 'Approved', ar: 'Approved' },
+    antacid:       { fa: 'Not approved', fr: 'Approved', ar: 'Approved' },
+    antihistamines:{ fa: 'Not approved',
+                     fr: 'Cetirizine · Fexofenadine · Loratadine',
+                     ar: 'Cetirizine · Fexofenadine · Loratadine' },
+    tears:         { fa: 'Not approved', fr: 'Approved', ar: 'Approved' },
+    aspirin:       { fa: 'Approved', fr: 'Approved', ar: 'Approved' },
+    glucagon:      { fa: 'Not approved', fr: 'Not approved', ar: 'Advanced Responder — approved' },
+    glucose:       { fa: 'Under supervision (Y¹)', fr: 'Approved', ar: 'Approved' },
+    gtn:           { fa: 'Not approved',
+                     fr: 'Y² — only with patient’s prescription',
+                     ar: 'Approved' },
+    ibuprofen:     { fa: 'Not approved', fr: 'Approved', ar: 'Approved' },
+    ipratropium:   { fa: 'Not approved', fr: 'Not approved', ar: 'Inhaler & nebuliser — approved' },
+    methoxyflurane:{ fa: 'Not approved', fr: 'Approved', ar: 'Approved' },
+    naloxone:      { fa: 'Not approved',
+                     fr: 'IN approved · IM Advanced only',
+                     ar: 'IN and IM approved' },
+    entonox:       { fa: 'Not approved', fr: 'Approved', ar: 'Approved' },
+    ondansetron:   { fa: 'Not approved', fr: 'Not approved', ar: 'Approved' },
+    oxygen:        { fa: 'Approved (within scope)', fr: 'Approved', ar: 'Approved' },
+    paracetamol:   { fa: 'Under supervision (Y¹)', fr: 'Approved', ar: 'Approved' },
+    vaseline:      { fa: 'Approved', fr: 'Approved', ar: 'Approved' },
+    salbutamol:    { fa: 'Inhaler under supervision · nebuliser Advanced only',
+                     fr: 'Inhaler approved · nebuliser Advanced only',
+                     ar: 'Inhaler and nebuliser approved' }
+  };
+
+  const STATE_TO_RAG = { ok: 'rag-g', cond: 'rag-a', no: 'rag-r' };
 
   // ============================================
   // MEDICATION DATA — full monographs
@@ -2422,6 +2471,7 @@
       o.dataset.selected = (o.dataset.key === key) ? 'true' : 'false';
     });
     refreshAccredAll();
+    refreshBrowseIndex();
   }
 
   function refreshAccredAll() {
@@ -2430,6 +2480,21 @@
       applyVerdict(el, proto);
     });
     // medication detail accred is updated when medication is rendered
+  }
+
+  function refreshBrowseIndex() {
+    document.querySelectorAll('#browseIndex .seg[data-key]').forEach(el => {
+      const key = el.dataset.key;
+      const pg  = el.dataset.pg;
+      const verdict = (VERDICTS[key] || {})[currentRole];
+      if (!verdict) return;
+      const [state] = verdict;
+      const note = ((BROWSE_NOTES[key] || {})[currentRole]) || verdict[1];
+      const rag = el.querySelector('.rag');
+      if (rag) rag.className = 'rag ' + (STATE_TO_RAG[state] || 'rag-g');
+      const txt = el.querySelector('.rag-text');
+      if (txt) txt.textContent = `${note} · p. ${pg}`;
+    });
   }
 
   function applyVerdict(el, key) {
