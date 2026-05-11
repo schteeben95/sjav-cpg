@@ -45,14 +45,17 @@ It is a **clickable working prototype**, not the shipped product. See [Productio
 
 ```bash
 # Open directly in any browser (macOS)
-open app.html
+open index.html
 
 # Linux
-xdg-open app.html
+xdg-open index.html
 
 # Or serve over HTTP if your browser blocks local image loading
 python3 -m http.server 8000
-# then visit http://localhost:8000/app.html
+# then visit http://localhost:8000/
+
+# Deploy to Vercel (zero config — it'll detect index.html at the repo root)
+npx vercel
 ```
 
 Navigation:
@@ -97,7 +100,7 @@ Bottom-sheet picker with three options — First Aider · First Responder · Adv
 
 ```
 .
-├── app.html                                                         # Single-file working prototype
+├── index.html                                                       # Single-file working prototype (Vercel entry)
 ├── README.md                                                        # This file
 ├── .gitignore
 ├── pages/
@@ -116,7 +119,7 @@ The `pages/` directory contains the 84 PDF pages rendered at 150 DPI via `pdftop
 
 ## Architecture
 
-`app.html` is a single-page app with hash-based routing. No build step, no dependencies beyond Google Fonts (Fraunces · Geist · Geist Mono).
+`index.html` is a single-page app with hash-based routing. No build step, no dependencies beyond Google Fonts (Fraunces · Geist · Geist Mono). Drop it on any static host — Vercel, Netlify, Cloudflare Pages, GitHub Pages — and it just works.
 
 ### View states
 
@@ -294,5 +297,5 @@ Pages           84
 Audience        First Aider · First Responder · Advanced Responder ·
                 Healthcare professional (St John credentialled level)
 Source PDF      bundled in this repo
-Last sync       2026-05-10
+Last sync       2026-05-11
 ```
