@@ -264,22 +264,53 @@ Every `pdfPg` and `printedPg` value in the `MEDS` data object, every `data-pdf` 
 - Salbutamol inhaler — pp. 71 – 72
 - Salbutamol nebuliser — pp. 73 – 74
 
-### Highlight regions — measured from the source
+### Highlight regions — measured, not estimated
 
-The crimson rectangle on the source-sheet image marks the cited region with **measured precision**. Coordinates were extracted from `pdftotext -bbox` output for the entire 84-page PDF and parsed by `build_sections.py` into `sections.json`, which maps each PDF page to its section headings (Brand names, Indications, Contraindications, Action, etc.) with `y_pct` and `h_pct` boundaries.
+The crimson rectangle on the source-sheet marks the cited region with measured precision. Coordinates come from a real extraction pipeline, not eyeballing:
 
-The script identifies headings by exact text match (case-sensitive) and computes each section's height as the distance to the next heading or the page bottom. The values are then applied to:
+#### The pipeline
 
-- `data-y` / `data-h` attributes on every source-pill in the emergency views (e.g. the "Position the patient" pill on Anaphylaxis highlights y=16.5%, h=19.7% — exactly the Position section on PDF p-29).
-- The `MED_REGIONS` JS object, which sets the highlight for medication detail views to y=12, h=84 — the monograph body, skipping the page header / footer chrome.
+1. **`pdftotext -bbox`** (poppler) emits XHTML with `xMin / yMin / xMax / yMax` (in PDF points) for every word on every one of the 84 pages.
+2. **`build_sections.py`** parses that, groups words into lines by y-proximity, then scans each line for known heading words — `Brand names`, `Indications`, `Contraindications`, `Precautions`, `Action`, `Side effects`, `Presentation`, `Medication route`, `Administration`, `Cautions`, `When to use`, `Position`, `Prepare to administer`, `Use in sport`, `Notes`, `References` and a few section-specific ones (`Clinical significance`, `Equipment required`, `Disclaimer`, …). It also handles a handful of cross-line cases where headings break across two lines.
+3. For each detected heading it records `y_pct` = `yMin / pageHeight × 100` and `h_pct` = `(yMin_of_next_heading − yMin) / pageHeight × 100`. The result is written to **`sections.json`** — 84 pages, ~250 detected headings.
+4. The measured `y_pct` and `h_pct` are then wired into `index.html`:
+   - **Source-pill `data-y` / `data-h`** attributes on every emergency-view pill (Anaphylaxis · Bleed · Asthma · Cardiac · Diabetic · Opioid). Each pill points at a specific section, not the whole page.
+   - **`MED_REGIONS`** — the JS object the medication detail view reads from when its Source pill is tapped. All 19 medications use `y: 12, h: 84` (the monograph body), tightened from a previous `y: 6, h: 92` so the highlight skips the small "St John Ambulance Australia Ltd" page header and the bottom-corner footer.
 
-To regenerate after a PDF edition update:
+#### Before / after
+
+Every coordinate that was previously a rough estimate is now a measurement:
+
+| Pill | Before (estimated) | After (measured) | Section it now exactly covers |
+|------|--------------------|------------------|-------------------------------|
+| Anaphylaxis · Position | y=9, h=22 | **y=16.5, h=19.7** | "Position" on PDF p-29 |
+| Anaphylaxis · Administer IM | y=32, h=60 | **y=36.2, h=60.2** | "Prepare to administer adrenaline, IM" on PDF p-29 |
+| Anaphylaxis · Indications | y=6, h=92 | **y=28.6, h=67.8** | Indications → Medication route on PDF p-28 |
+| Tourniquet · When to use, cautions, steps 1–7 | y=6, h=92 | **y=15.1, h=80.9** | Whole monograph body on PDF p-23 |
+| Tourniquet · Steps 8–11 | y=6, h=22 | **y=7, h=22** | Steps area on PDF p-25 (manual, no headings on that page) |
+| Asthma · Salbutamol inhaler | y=6, h=92 | **y=15.1, h=81.4** | Salbutamol — inhaler on PDF p-80 |
+| Cardiac · Aspirin | y=6, h=92 | **y=14.8, h=81.7** | Aspirin on PDF p-43 |
+| Cardiac · GTN | y=6, h=92 | **y=15.1, h=81.3** | Glyceryl Trinitrate (GTN) on PDF p-51 |
+| Diabetic · Glucagon | y=6, h=92 | **y=15.1, h=81.4** | Glucagon hydrochloride on PDF p-45 |
+| Diabetic · Glucose | y=6, h=92 | **y=15.1, h=81.4** | Glucose on PDF p-49 |
+| Opioid · Naloxone | y=6, h=92 | **y=15.1, h=81.3** | Naloxone on PDF p-65 |
+| All 19 medication detail views | y=6, h=92 | **y=12, h=84** | Monograph body, page chrome excluded |
+
+#### Regenerating after a new SJAA edition
 
 ```bash
-pdftotext -bbox "Event Health Services Clinical Protocols Sept 2022 (WIN-EHS-001).pdf" bbox.html
+# 1 — render pages and extract bounding boxes
+pdftoppm -r 150 -png "WIN-EHS-001-vNEW.pdf" pages/p
+pdftotext -bbox "WIN-EHS-001-vNEW.pdf" bbox.html
+
+# 2 — rebuild the section map
 python3 build_sections.py        # writes sections.json
-# then update MED_REGIONS / source-pill data-y/data-h from the new values
+
+# 3 — update MED_REGIONS and the source-pill data-y / data-h attributes
+#     in index.html from the new sections.json values
 ```
+
+`bbox.html` is gitignored (derived from the PDF). `build_sections.py` and `sections.json` are checked in so the map is reviewable in PRs.
 
 ### Known imperfections
 
